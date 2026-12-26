@@ -1,0 +1,51 @@
+# Nothing from the game goes in this repository. Everyone supplies their own disc.
+
+# Disc images and the files on them
+*.iso
+*.bin
+*.cue
+*.img
+*.chd
+*.ecm
+*.pbp
+*.BAF
+*.BIK
+*.ROM
+*.WDL
+*.XA
+*.STR
+*.VAB
+*.SEQ
+*.XMAP
+SLUS_*
+SCUS_*
+SYSTEM.CNF
+/disc/
+
+# Anything split or disassembled out of the game
+/asm/
+/assets/
+/expected/
+*.s
+*.dump
+
+# Function and source file lists taken from the developers' map
+*.csv
+
+# Compiler, linker and other tools' binaries
+/tools/bin/
+*.dll
+*.exe
+*.lib
+
+# Build output
+/build/
+*.o
+*.obj
+*.elf
+*.map
+
+# Editors and Python
+.vscode/
+.idea/
+__pycache__/
