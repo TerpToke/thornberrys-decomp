@@ -1,5 +1,5 @@
 /* Darwin's climb in "In a Stalactite Spot", the whole STALAC level overlay.
- * Not written yet: staDarwinAI, grabLeftHandHold, grabRightHandHold. */
+ * Not written yet: staDarwinAI. */
 
 typedef struct Vector {
     int x;
@@ -25,6 +25,16 @@ typedef struct Volume {
     unsigned int time;     /* 0x4C */
 } Volume;
 
+typedef struct Object {
+    char unk00[0x10];
+    void *unk10;
+} Object;
+
+typedef struct Matrix {
+    short m[3][3];
+    Vector t;              /* 0x14 */
+} Matrix;
+
 typedef struct LevelState {
     char unk00[4];
     short unk04;
@@ -34,6 +44,9 @@ extern void RTA_assignDefaultTrans(int a, int b);
 extern void RTA_setAnalogOverideLeft(int a);
 extern void RTA_setAnalogOverideRight(int a);
 extern void goToSeq(Actor *actor, int seq, int a, int b);
+extern void RTA_memClear(void *dest, int size);
+extern void SetPosition2(Object *object, Vector *position, int heading);
+extern void getObjCombinedMatrix(char *part, Object *object, void *a, Matrix *in, Matrix *out);
 extern Volume *findVolume(Volume *after, int type, char *name);
 extern int pointInVolume(void *bounds, Vector *point);
 extern void func_8002B000(int a, int b);
@@ -64,6 +77,10 @@ extern int D_801F74E0[16];
 extern int D_801F7520[16];
 extern int D_801F7560[39];
 extern Vector D_801F7670;
+extern Object *D_800C8AF8[]; /* indexed by Actor.object */
+
+Volume *isLeftHandHolding(Actor *actor);
+Volume *isRightHandHolding(Actor *actor);
 
 void staDarwinInit(Actor *actor)
 {
@@ -105,9 +122,117 @@ int seq2hand(Actor *actor)
     return D_801F71B0[actor->seq - 27];
 }
 
+Volume *grabLeftHandHold(Actor *actor)
+{
+    Object *object = D_800C8AF8[actor->object];
+    Volume *volume;
+    Matrix matrix;
+    Vector hand;
+
+    if (actor->pos.y > 400 && D_8008DD50 != 0) {
+        return 0;
+    }
+    if (D_8008DD50 == 1) {
+        D_8008DD50 = 2;
+    }
+    actor->flags |= 0x1000;
+    RTA_memClear(&matrix, sizeof(matrix));
+    matrix.m[0][0] = 4096;
+    matrix.m[1][1] = 4096;
+    matrix.m[2][2] = 4096;
+    SetPosition2(D_800C8AF8[actor->object], &D_801F7670, actor->heading);
+    getObjCombinedMatrix("Left Hand", object, object->unk10, &matrix, &matrix);
+    hand = matrix.t;
+
+    volume = findVolume(0, 4, "ghold");
+    do {
+        if (pointInVolume(volume->bounds, &hand)) {
+            break;
+        }
+        volume = findVolume(volume, 4, "ghold");
+    } while (volume);
+    if (volume) {
+        D_8008DD5C = -1;
+        return volume;
+    }
+
+    volume = findVolume(0, 4, "bhold");
+    do {
+        if (pointInVolume(volume->bounds, &hand)) {
+            break;
+        }
+        volume = findVolume(volume, 4, "bhold");
+    } while (volume);
+    if (volume == D_8008DD44) {
+        return isLeftHandHolding(actor);
+    }
+    if (volume) {
+        if (volume->time >= 6 && volume->time < 30) {
+            D_8008DD5C = volume->time;
+        } else {
+            D_8008DD5C = 10;
+        }
+        return volume;
+    }
+    D_8008DD5C = 0;
+    return 0;
+}
+
 int dynamic2static(Actor *actor)
 {
     return D_801F7560[actor->seq - 27];
+}
+
+Volume *grabRightHandHold(Actor *actor)
+{
+    Object *object = D_800C8AF8[actor->object];
+    Volume *volume;
+    Matrix matrix;
+    Vector hand;
+
+    if (actor->pos.y > 400 && D_8008DD50 != 0) {
+        return 0;
+    }
+    RTA_memClear(&matrix, sizeof(matrix));
+    matrix.m[0][0] = 4096;
+    matrix.m[1][1] = 4096;
+    matrix.m[2][2] = 4096;
+    SetPosition2(D_800C8AF8[actor->object], &D_801F7670, actor->heading);
+    getObjCombinedMatrix("Right Hand", object, object->unk10, &matrix, &matrix);
+    hand = matrix.t;
+
+    volume = findVolume(0, 4, "ghold");
+    do {
+        if (pointInVolume(volume->bounds, &hand)) {
+            break;
+        }
+        volume = findVolume(volume, 4, "ghold");
+    } while (volume);
+    if (volume) {
+        D_8008DD58 = -1;
+        return volume;
+    }
+
+    volume = findVolume(0, 4, "bhold");
+    do {
+        if (pointInVolume(volume->bounds, &hand)) {
+            break;
+        }
+        volume = findVolume(volume, 4, "bhold");
+    } while (volume);
+    if (volume) {
+        if (volume == D_8008DD40) {
+            return isRightHandHolding(actor);
+        }
+        if (volume->time >= 6 && volume->time < 30) {
+            D_8008DD58 = volume->time;
+        } else {
+            D_8008DD58 = 10;
+        }
+        return volume;
+    }
+    D_8008DD58 = 0;
+    return 0;
 }
 
 Volume *isLeftHandHolding(Actor *actor)
