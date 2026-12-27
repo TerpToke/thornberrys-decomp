@@ -1,5 +1,13 @@
 /* Types and functions shared by the level overlays. */
 
+/* The last part of an Actor is different for each kind of actor. A file can define its own. */
+#ifndef ACTOR_DATA
+#define ACTOR_DATA \
+    unsigned short unkA4; \
+    int unkA8; \
+    unsigned char unkAC;
+#endif
+
 typedef struct Vector {
     int x;
     int y;
@@ -29,9 +37,7 @@ typedef struct Actor {
     char unk68[0x20];
     int flags;             /* 0x88 */
     char unk8C[0x18];
-    unsigned short unkA4;
-    int unkA8;
-    unsigned char unkAC;
+    ACTOR_DATA             /* 0xA4 */
 } Actor;
 
 typedef struct Volume {

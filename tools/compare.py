@@ -4,7 +4,8 @@ usage: compare.py OBJECT EXE SYMBOLS [OVERLAY]
 
 The object is linked in memory at the addresses in SYMBOLS, then every
 function's bytes are compared with the ones in the player's own SLUS_011.28,
-or in OVERLAY (a level's .BIK file) for addresses inside it.
+or in OVERLAY (a level's .BIK file) for addresses inside it. VINE.BIK is read
+from GAME.BAF in the folder above, since the BIN folder has no copy of it.
 
 String constants and jump tables have no name to look up, so their address is
 taken from the original instructions, and the bytes there must be the same.
@@ -24,8 +25,11 @@ OVERLAY_SHA1 = {
     "GULL.BIK": "129eba3b8f7b8c4d4f6a0a73a5ea3e64233f74c9",
     "MTAILS.BIK": "d3c384f8f2b5a5544e5b8f5f864cbfe51123ef47",
     "STALAC.BIK": "19755b86bb4724535b36e26906e6cc4ec9e5c2ec",
+    "VINE.BIK": "8b407736c08beee2d7c41f43a6aa57b6bc0956b9",
     "WTHINGS.BIK": "2f4b47f929e01e616beed958718a20d7973e94f8",
 }
+# Not in the disc's BIN folder, only inside GAME.BAF: offset and size.
+IN_GAME_BAF = {"VINE.BIK": (0x277E000, 8464)}
 
 
 def signed(word):
@@ -39,8 +43,15 @@ def main():
         sys.exit("The executable is not the USA release this project matches.")
     overlay = b""
     if len(sys.argv) > 4:
-        overlay = open(sys.argv[4], "rb").read()
-        name = os.path.basename(sys.argv[4]).upper()
+        folder, name = os.path.split(sys.argv[4])
+        name = name.upper()
+        if name in IN_GAME_BAF:
+            offset, length = IN_GAME_BAF[name]
+            with open(os.path.join(folder, "..", "GAME.BAF"), "rb") as baf:
+                baf.seek(offset)
+                overlay = baf.read(length)
+        else:
+            overlay = open(sys.argv[4], "rb").read()
         if hashlib.sha1(overlay).hexdigest() != OVERLAY_SHA1.get(name):
             sys.exit(f"{name} is not the USA release's level file.")
 
