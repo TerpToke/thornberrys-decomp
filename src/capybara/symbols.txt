@@ -12,5 +12,3 @@ bushesInit = 0x801F6040
 bushesResponse = 0x801F60EC
 bushesAI = 0x801F60F8
 bushesExit = 0x801F61D8
-
-orderHelper = unused # see src/level.h

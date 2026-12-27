@@ -68,5 +68,3 @@ D_801F74E0 = 0x801F74E0
 D_801F7520 = 0x801F7520
 D_801F7560 = 0x801F7560
 D_801F7670 = 0x801F7670
-
-orderHelper = unused # see src/level.h

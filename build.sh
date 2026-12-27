@@ -2,16 +2,28 @@
 # Compile each source file and compare it with the original.
 # usage: TOOLS=<folder with mwccwrap.exe and cc_mips.dll> EXE=<your SLUS_011.28>
 #        [BIN=<your disc's BIN folder>] sh build.sh
-# Level overlays are in src/<level>, and are skipped without BIN.
+# Level overlays are in src/<level>, and are only compared with BIN.
 # CodeWarrior for PlayStation Release 5. Avoid very short file paths: they compile as C++.
+#
+# All files go through one run of the compiler, and their order matters: it carries some
+# state from one file to the next, which can change the order of instructions. staDarwinAI,
+# bananaAI, bushesAI, wravenAI and wthudAI do not match when their file is compiled alone,
+# but do after pebbles.c. The developers' own order is not known, so this is only one that
+# works. Add new levels after wthings.
+levels="wthings stalac mtails capybara"
+files=$(ls src/*.c; for level in $levels; do ls src/$level/*.c; done)
+
 mkdir -p build
+rm -f build/*.o
 bad=0
+
+"$TOOLS/mwccwrap.exe" -dll "$TOOLS/cc_mips.dll" -lang c -Cpp_exceptions off -RTTI off \
+    ${OPT:--O4} -sdata 4 -nostdinc -I src -nofail -o build $files || bad=1
 
 # check SOURCE SYMBOLS [OVERLAY]
 check() {
     obj=build/$(basename "$1" .c).o
-    if "$TOOLS/mwccwrap.exe" -dll "$TOOLS/cc_mips.dll" -lang c -Cpp_exceptions off -RTTI off \
-        ${OPT:--O4} -sdata 4 -nostdinc -I src -o "$obj" "$1"; then
+    if [ -f "$obj" ]; then
         python tools/compare.py "$obj" "$EXE" "$2" ${3:+"$3"} || bad=1
     else
         echo "$1: did not compile"
