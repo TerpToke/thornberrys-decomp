@@ -10,6 +10,7 @@ from GAME.BAF in the folder above, since the BIN folder has no copy of it.
 String constants and jump tables have no name to look up, so their address is
 taken from the original instructions, and the bytes there must be the same.
 A name set to "unused" in SYMBOLS is a function the original does not have.
+With LINKED set to a file, the code of each function that matches is added to it.
 Exit status is 0 only if every function matches exactly.
 """
 import hashlib
@@ -50,7 +51,7 @@ def main():
     exe = open(sys.argv[2], "rb").read()
     if hashlib.sha1(exe).hexdigest() != EXE_SHA1:
         sys.exit("The executable is not the USA release this project matches.")
-    overlay = b""
+    overlay, module = b"", "EXE"
     if len(sys.argv) > 4:
         folder, name = os.path.split(sys.argv[4])
         name = name.upper()
@@ -63,6 +64,7 @@ def main():
             overlay = open(sys.argv[4], "rb").read()
         if hashlib.sha1(overlay).hexdigest() != OVERLAY_SHA1.get(name):
             sys.exit(f"{name} is not the USA release's level file.")
+        module = name
 
     def original(address, size):
         if OVERLAY_LOAD <= address < OVERLAY_LOAD + len(overlay):
@@ -215,6 +217,9 @@ def main():
             continue
         if not wrong and size:
             print(f"{name}: MATCH ({size} bytes)")
+            if os.environ.get("LINKED"):
+                with open(os.environ["LINKED"], "a") as out:
+                    out.write(f"{module} {base:08X} {code.hex()}\n")
         else:
             failed = True
             print(f"{name}: {len(wrong)} of {size // 4} instructions differ")
@@ -224,4 +229,5 @@ def main():
     sys.exit(1 if failed or not found else 0)
 
 
-main()
+if __name__ == "__main__":
+    main()

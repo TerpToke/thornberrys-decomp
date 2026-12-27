@@ -26,7 +26,8 @@ for name in thorndemo demo menuGlob memCard password menu room Level pauseState 
 done
 
 mkdir -p build
-rm -f build/*.o
+rm -f build/*.o build/linked.txt
+export LINKED=build/linked.txt
 bad=0
 
 "$TOOLS/mwccwrap.exe" -dll "$TOOLS/cc_mips.dll" -lang=c -Cpp_exceptions off -RTTI off \
@@ -54,4 +55,8 @@ for src in src/*/*.c; do
     fi
     check "$src" "src/$level/symbols.txt" "$BIN/$(echo "$level" | tr a-z A-Z).BIK"
 done
+# Put the whole program back together. The assembly comes from asm/, see tools/extract_asm.py.
+if [ $bad = 0 ]; then
+    python tools/rebuild.py "$EXE" ${BIN:+"$BIN"} || bad=1
+fi
 exit $bad
