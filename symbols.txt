@@ -840,3 +840,16 @@ D_8008D9EC = 0x8008D9EC
 D_8008D9F0 = 0x8008D9F0
 D_8008D9F4 = 0x8008D9F4
 D_80094BEC = 0x80094BEC
+
+PSX_weatherModuleFree = 0x80026118
+PSX_weatherLightningFree = 0x80026194
+PSX_weatherRainFree = 0x80026204
+PSX_weatherSnowFree = 0x80026298
+PSX_weatherModuleInit = 0x8002632C
+PSX_weatherSnowFlakes = 0x8002636C
+PSX_weatherSnowInit = 0x800263A0
+PSX_weatherSnowRender = 0x80026604
+PSX_weatherRainDrops = 0x80026A80
+PSX_weatherRainInit = 0x80026AB4
+PSX_weatherRainRender = 0x80026C80
+D_800CE704 = 0x800CE704
