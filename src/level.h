@@ -22,6 +22,8 @@ typedef struct Actor {
     unsigned short seq;    /* 0x5E */
     char unk60[0x28];
     int flags;             /* 0x88 */
+    char unk8C[0x1C];
+    int unkA8;
 } Actor;
 
 typedef struct Volume {
@@ -56,8 +58,9 @@ extern LevelState *D_8008DA88;
 extern Object *D_800C8AF8[]; /* indexed by Actor.object */
 
 /* Not in the original game. This compiler's instruction order can depend on the
- * functions compiled earlier in the same file, and the first call in staDarwinAI
- * and bananaAI only comes out in the original order after something like this.
+ * functions compiled earlier in the same file, and the first call in staDarwinAI,
+ * bananaAI and bushesAI only comes out in the original order after something like
+ * this.
  * The original files probably had other code here that the linker dropped, but
  * nobody knows what it was. */
 static void orderHelper(Actor *actor, int *out)

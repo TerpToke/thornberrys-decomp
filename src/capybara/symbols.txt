@@ -1,0 +1,16 @@
+# CAPYBARA overlay, name = retail address. Names from the main program are here too.
+RTA_max3dPlaySequence = 0x8001AB70
+goToSeq = 0x8001E5B8
+walk = 0x8001E89C
+pointInVolume = 0x80053BE4
+findVolume = 0x800540D4
+
+D_8008DA88 = 0x8008DA88
+D_800C8AF8 = 0x800C8AF8
+
+bushesInit = 0x801F6040
+bushesResponse = 0x801F60EC
+bushesAI = 0x801F60F8
+bushesExit = 0x801F61D8
+
+orderHelper = unused # see src/level.h
