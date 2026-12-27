@@ -61,6 +61,90 @@ void vramClear(unsigned short block)
 }
 #endif
 
+#define roundUp(n, to) \
+    if ((n) % (to)) { \
+        (n) += (unsigned short)((to) - (n) % (to)); \
+    }
+
+/* Finds room for a picture, and says where it is. Returns its block, or 0 if there is none. */
+unsigned short RTA_allocVram(unsigned short w, unsigned short h, unsigned short depth, VramPlace *place)
+{
+    unsigned short j, free, block, x, y, i, columns, rows, size;
+    unsigned short dots = w;
+    unsigned short lines = h;
+
+    if (depth == 4) {
+        roundUp(w, 4);
+    } else if (depth == 8) {
+        if (w % 2) {
+            w++;
+        }
+    }
+    if (w > 256) {
+        return 0;
+    }
+    if (h > 256) {
+        return 0;
+    }
+    if (depth == 4) {
+        w >>= 2;
+    } else if (depth == 8) {
+        w >>= 1;
+    }
+    roundUp(w, 8);
+    roundUp(h, 16);
+    size = blockSize(w, h);
+    rows = (h - 1) >> 4;
+    columns = (w - 1) >> 3;
+    block = lists[size];
+    if (block) {
+        x = blocks[block].x;
+        y = blocks[block].y;
+        if (!isOnSingleTPage(x, y, w, h, depth)) {
+            block = 0;
+        }
+    }
+    if (!block) {
+        for (i = rows; i < 16 && !block; i++) {
+            for (j = columns; j < 32 && !block; j++) {
+                size = j | i << 5;
+                free = lists[size];
+                x = blocks[free].x;
+                y = blocks[free].y;
+                if (!isOnSingleTPage(x, y, w, h, depth)) {
+                    free = 0;
+                }
+                if (free) {
+                    block = split_vram_block(free, w, h, depth);
+                }
+            }
+        }
+        if (!block) {
+            printf("(RTA_allocVram) failed to allocate vram for %dx%dx%d sprite\n", dots, lines, depth);
+            list_available_vram();
+            return 0;
+        }
+    } else {
+        move_block_to_list(block, IN_USE);
+    }
+    x = blocks[block].x;
+    y = blocks[block].y;
+    place->page = calculate_tpage(x, y, depth);
+    place->v = y % 256;
+    switch (depth) {
+    case 4:
+        place->u = x % 64 * 4;
+        break;
+    case 8:
+        place->u = x % 64 * 2;
+        break;
+    case 16:
+        place->u = x % 64;
+        break;
+    }
+    return block;
+}
+
 /* A picture can only be drawn if all of it is on one texture page. */
 unsigned short isOnSingleTPage(unsigned short x, unsigned short y, unsigned short w, unsigned short h, unsigned short depth)
 {
@@ -312,93 +396,6 @@ void RTA_initVram(int mode)
     }
     vramInitMainGame(mode);
 }
-
-#define roundUp(n, to) \
-    if ((n) % (to)) { \
-        (n) += (unsigned short)((to) - (n) % (to)); \
-    }
-
-/* Not matching yet, so it is left out of the build. It does the same, but the
-   original keeps x and y in other registers. */
-#if 0
-/* Finds room for a picture, and says where it is. Returns its block, or 0 if there is none. */
-unsigned short RTA_allocVram(unsigned short w, unsigned short h, unsigned short depth, VramPlace *place)
-{
-    unsigned short j, free, block, x, y, i, columns, rows, size;
-    unsigned short dots = w;
-    unsigned short lines = h;
-
-    if (depth == 4) {
-        roundUp(w, 4);
-    } else if (depth == 8) {
-        if (w % 2) {
-            w++;
-        }
-    }
-    if (w > 256) {
-        return 0;
-    }
-    if (h > 256) {
-        return 0;
-    }
-    if (depth == 4) {
-        w >>= 2;
-    } else if (depth == 8) {
-        w >>= 1;
-    }
-    roundUp(w, 8);
-    roundUp(h, 16);
-    size = blockSize(w, h);
-    columns = (w - 1) >> 3;
-    block = lists[size];
-    rows = (h - 1) >> 4;
-    if (block) {
-        x = blocks[block].x;
-        y = blocks[block].y;
-        if (!isOnSingleTPage(x, y, w, h, depth)) {
-            block = 0;
-        }
-    }
-    if (!block) {
-        for (i = rows; i < 16 && !block; i++) {
-            for (j = columns; j < 32 && !block; j++) {
-                free = lists[(unsigned short)(i << 5 | j)];
-                x = blocks[free].x;
-                y = blocks[free].y;
-                if (!isOnSingleTPage(x, y, w, h, depth)) {
-                    free = 0;
-                }
-                if (free) {
-                    block = split_vram_block(free, w, h, depth);
-                }
-            }
-        }
-        if (!block) {
-            printf("(RTA_allocVram) failed to allocate vram for %dx%dx%d sprite\n", dots, lines, depth);
-            list_available_vram();
-            return 0;
-        }
-    } else {
-        move_block_to_list(block, IN_USE);
-    }
-    x = blocks[block].x;
-    y = blocks[block].y;
-    place->page = calculate_tpage(x, y, depth);
-    place->v = y % 256;
-    switch (depth) {
-    case 4:
-        place->u = x % 64 * 4;
-        break;
-    case 8:
-        place->u = x % 64 * 2;
-        break;
-    case 16:
-        place->u = x % 64;
-        break;
-    }
-    return block;
-}
-#endif
 
 /* Frees a block, and joins it with the other half if that is free too. */
 int RTA_freeVram(unsigned short block)
