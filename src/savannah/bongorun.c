@@ -1,5 +1,5 @@
-/* Bongo, running away from Eliza in "Savannah Snarl", one for each room. This file is not in
-   the developers' map, so its name and the names of its functions are guesses. */
+/* Bongo, running away from Eliza in "Savannah Snarl", one for each room. In the
+   developers' map this file is part of the main program, not of the level. */
 
 #include "savannah/savannah.h"
 
