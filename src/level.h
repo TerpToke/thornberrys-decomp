@@ -40,9 +40,21 @@ typedef struct Actor {
     ACTOR_DATA             /* 0xA4 */
 } Actor;
 
+/* The sides are measured from the center. */
+typedef struct Bounds {
+    Vector center;
+    int xMin;              /* 0x0C */
+    int xMax;
+    int yMin;
+    int yMax;
+    int zMin;
+    int zMax;
+    int unk24;
+} Bounds;
+
 typedef struct Volume {
     char unk00[8];
-    char bounds[0x28];     /* 0x08 */
+    Bounds bounds;         /* 0x08 */
     int unk30;
     char name[0x18];       /* 0x34 */
     unsigned int time;     /* 0x4C */
@@ -64,7 +76,9 @@ typedef struct Matrix {
 } Matrix;
 
 typedef struct LevelState {
-    char unk00[3];
+    char unk00;
+    signed char level;     /* 0x01 */
+    char unk02;
     unsigned char unk03;
     short unk04;
 } LevelState;
@@ -73,7 +87,7 @@ extern int RTA_random(int min, int max);
 extern void RTA_max3dPlaySequence(Object *object, short *move, short *frame, int *c);
 extern int goToSeq(Actor *actor, int seq, int a, int b);
 extern int PSX_sfxPlayR(int bank, int sound, int note, int fine, int left, int right);
-extern int pointInVolume(void *bounds, Vector *point);
+extern int pointInVolume(Bounds *bounds, Vector *point);
 extern Volume *findVolume(Volume *after, int type, char *name);
 extern LevelState *D_8008DA88;
 extern Object *D_800C8AF8[]; /* indexed by Actor.object */

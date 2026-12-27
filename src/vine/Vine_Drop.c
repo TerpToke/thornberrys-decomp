@@ -26,7 +26,7 @@ void vineDropInit(Actor *actor)
     actor->shot = 0;
     volume = findVolume(0, 4, "shotzone");
     while (volume) {
-        if (pointInVolume(volume->bounds, &actor->pos)) {
+        if (pointInVolume(&volume->bounds, &actor->pos)) {
             actor->shot = volume->time;
         }
         volume = findVolume(volume, 4, "shotzone");
@@ -84,11 +84,11 @@ void vineDropAI(Actor *actor)
         goToSeq(actor, 0, -1, 0);
         volume = findVolume(0, 4, 0);
         while (volume) {
-            if (func_800321E0(volume->name, "branch") && pointInVolume(volume->bounds, &point)) {
+            if (func_800321E0(volume->name, "branch") && pointInVolume(&volume->bounds, &point)) {
                 actor->timer = RTA_random(100, 300);
                 actor->seq = 4;
             }
-            if (func_800321E0(volume->name, "offscreen") && pointInVolume(volume->bounds, &point)) {
+            if (func_800321E0(volume->name, "offscreen") && pointInVolume(&volume->bounds, &point)) {
                 actor->timer = RTA_random(100, 300);
                 actor->seq = 1;
             }
@@ -117,7 +117,7 @@ void vineSapInit(Actor *actor)
     actor->shot = 0;
     volume = findVolume(0, 4, "shotzone");
     while (volume) {
-        if (pointInVolume(volume->bounds, &actor->pos)) {
+        if (pointInVolume(&volume->bounds, &actor->pos)) {
             actor->shot = volume->time;
         }
         volume = findVolume(volume, 4, "shotzone");

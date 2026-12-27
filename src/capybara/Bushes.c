@@ -13,7 +13,7 @@ void bushesInit(Actor *actor)
     actor->flags |= 0x20000;
     actor->unkA8 = 0;
     for (volume = findVolume(0, 4, "shotzone"); volume; volume = findVolume(volume, 4, "shotzone")) {
-        if (pointInVolume(volume->bounds, &actor->pos)) {
+        if (pointInVolume(&volume->bounds, &actor->pos)) {
             actor->unkA8 = volume->time;
         }
     }

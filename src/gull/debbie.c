@@ -319,7 +319,7 @@ void debbieAI(Actor *actor)
     if (actor->seq != 2 && actor->seq != 4) {
         volume = findVolume(0, 4, "jump");
         do {
-            if (pointInVolume(volume->bounds, &actor->pos)) {
+            if (pointInVolume(&volume->bounds, &actor->pos)) {
                 break;
             }
             volume = findVolume(volume, 4, "jump");
@@ -394,7 +394,7 @@ int gulCheckWin(Actor *actor)
 {
     char name[] = "win";
 
-    if (pointInVolume(findVolume(0, 4, name)->bounds, &actor->pos)) {
+    if (pointInVolume(&findVolume(0, 4, name)->bounds, &actor->pos)) {
         return 1;
     }
     return 0;

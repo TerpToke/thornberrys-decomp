@@ -27,7 +27,7 @@ void vineMobInit(Actor *actor)
     actor->shot = 0;
     volume = findVolume(0, 4, "shotzone");
     while (volume) {
-        if (pointInVolume(volume->bounds, &actor->pos)) {
+        if (pointInVolume(&volume->bounds, &actor->pos)) {
             actor->shot = volume->time;
         }
         volume = findVolume(volume, 4, "shotzone");
@@ -41,7 +41,7 @@ void vineMobInit(Actor *actor)
     actor->eliza = findCharacter(0, "vineeliza");
     volume = findVolume(0, 4, "tree");
     while (volume) {
-        if (pointInVolume(volume->bounds, &actor->pos)) {
+        if (pointInVolume(&volume->bounds, &actor->pos)) {
             actor->tree = volume;
         }
         volume = findVolume(volume, 4, "tree");
@@ -80,7 +80,7 @@ void vineMobAI(Actor *actor)
         case 3:
             volume = findVolume(0, 4, "offscreen");
             while (volume) {
-                if (pointInVolume(volume->bounds, &actor->pos)) {
+                if (pointInVolume(&volume->bounds, &actor->pos)) {
                     actor->seq = 2;
                 }
                 volume = findVolume(volume, 4, "offscreen");

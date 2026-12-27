@@ -23,7 +23,7 @@ void bananaInit(Actor *actor)
             strcpy(name, "banana3");
             break;
         }
-        if (pointInVolume(findVolume(0, 4, name)->bounds, &actor->pos)) {
+        if (pointInVolume(&findVolume(0, 4, name)->bounds, &actor->pos)) {
             actor->seq = 0;
         }
     }

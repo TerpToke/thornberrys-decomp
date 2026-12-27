@@ -288,7 +288,7 @@ Volume *grabLeftHandHold(Actor *actor)
 
     volume = findVolume(0, 4, "ghold");
     do {
-        if (pointInVolume(volume->bounds, &hand)) {
+        if (pointInVolume(&volume->bounds, &hand)) {
             break;
         }
         volume = findVolume(volume, 4, "ghold");
@@ -300,7 +300,7 @@ Volume *grabLeftHandHold(Actor *actor)
 
     volume = findVolume(0, 4, "bhold");
     do {
-        if (pointInVolume(volume->bounds, &hand)) {
+        if (pointInVolume(&volume->bounds, &hand)) {
             break;
         }
         volume = findVolume(volume, 4, "bhold");
@@ -345,7 +345,7 @@ Volume *grabRightHandHold(Actor *actor)
 
     volume = findVolume(0, 4, "ghold");
     do {
-        if (pointInVolume(volume->bounds, &hand)) {
+        if (pointInVolume(&volume->bounds, &hand)) {
             break;
         }
         volume = findVolume(volume, 4, "ghold");
@@ -357,7 +357,7 @@ Volume *grabRightHandHold(Actor *actor)
 
     volume = findVolume(0, 4, "bhold");
     do {
-        if (pointInVolume(volume->bounds, &hand)) {
+        if (pointInVolume(&volume->bounds, &hand)) {
             break;
         }
         volume = findVolume(volume, 4, "bhold");
@@ -428,7 +428,7 @@ int checkVictory(Actor *actor)
     Volume *volume = findVolume(0, 4, "win");
 
     do {
-        if (pointInVolume(volume->bounds, &actor->pos)) {
+        if (pointInVolume(&volume->bounds, &actor->pos)) {
             break;
         }
         volume = findVolume(volume, 4, "win");
@@ -458,7 +458,7 @@ int checkCheckpoint(Actor *actor)
     }
     volume = findVolume(0, 4, "checkpoint");
     do {
-        if (pointInVolume(volume->bounds, &actor->pos)) {
+        if (pointInVolume(&volume->bounds, &actor->pos)) {
             break;
         }
         volume = findVolume(volume, 4, "checkpoint");
