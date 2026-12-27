@@ -91,7 +91,7 @@ typedef struct LevelState {
     signed char level;     /* 0x01 */
     char unk02;
     unsigned char unk03;
-    short unk04;
+    unsigned short unk04;
     char unk06[0x12];
     int unk18;             /* demos wait while one of the low two bits is set */
     unsigned char unk1C;
