@@ -18,7 +18,8 @@ for name in thorndemo demo menuGlob memCard password menu room Level pauseState 
     menuHelpBox menuTextBox Text fontData loadscreen fontTask \
     n_XA audio psx_audio \
     sprite2d part_fx n_part particle n_Tim n_Color n_Video layers n_VRam PSX_weather Color \
-    lighting n_Math JacUnpack n_Camera volumes polyfloor n_Act3d; do
+    lighting n_Math JacUnpack n_Camera volumes polyfloor n_Act3d \
+    MemHeap memlist n_Mem n_Async Shock Main; do
     files="$files src/$name.c"
 done
 
