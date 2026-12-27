@@ -37,7 +37,8 @@ typedef struct Actor {
     char unk68[0x14];
     Vector velocity;       /* 0x7C */
     int flags;             /* 0x88 */
-    char unk8C[3];
+    unsigned short poly;   /* 0x8C, the polygon it stands on */
+    char unk8E;
     unsigned char unk8F;
     char unk90[0x14];
     ACTOR_DATA             /* 0xA4 */
