@@ -91,7 +91,8 @@ typedef struct LevelState {
     char unk02;
     unsigned char unk03;
     short unk04;
-    char unk06[0x1B];
+    char unk06[0x1A];
+    unsigned char unk20;   /* whistles left in "Cover Your Tracks" */
     char unk21;
     char unk22;
     char unk23;
