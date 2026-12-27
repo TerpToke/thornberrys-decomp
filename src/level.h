@@ -28,7 +28,8 @@ typedef struct Actor {
     unsigned short unk42;
     short frame;           /* 0x44 */
     short move;            /* 0x46 */
-    char unk48[4];
+    unsigned short unk48;
+    char unk4A[2];
     int unk4C;
     char unk50[0xC];
     short heading;         /* 0x5C */
@@ -97,7 +98,7 @@ typedef struct LevelState {
     unsigned char unk22;
     unsigned char unk23;   /* Neil and Kip have finished talking in "Savannah Snarl" */
     unsigned char unk24;   /* the opening scene has been seen */
-    char unk25;
+    signed char unk25;     /* charcoal powers left in "Savannah Snarl" */
     char unk26;
 } LevelState;
 

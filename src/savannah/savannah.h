@@ -51,8 +51,27 @@ extern int xaIsPlaying(void);
 extern void xaStop(void);
 extern void xaTest(int file, int channel, int seconds);
 
+typedef struct Sprite {
+    char unk00[0x3C];
+    unsigned char unk3C;
+    char unk3D;
+    short x;               /* 0x3E */
+    short y;
+    unsigned char unk42;
+    unsigned char unk43;
+    unsigned char red;     /* 0x44 */
+    unsigned char green;
+    unsigned char blue;
+} Sprite;
+
 extern int RTA_getVirtualButtons(int pad);
+extern void RTA_getVirtualAxis(int pad, int *x, int *y);
+extern void RTA_assignDefaultTrans(int a, int b);
+extern int RTA_getYawToTarget(Actor *actor, Vector *target);
+extern Sprite *findSprite(Sprite *after, char *name);
+extern void renderSprite(Sprite *sprite);
 extern void func_800178E4(int a, int b, int c);   /* shakes the controller */
+extern int canSeeCone(Actor *actor, Vector *from, Vector *to, int a, int b, short heading, int width);
 extern int PSX_sfxIsPlaying(int voice);
 extern unsigned int getTime(void);
 extern void xaStopNow(void);
@@ -69,12 +88,25 @@ extern short D_8008D8A4;
 extern int D_8008DAB0;
 extern unsigned char activeCoalCount[4];  /* pieces of charcoal in each room */
 extern unsigned short D_8008DC2C; /* frames since she was caught */
-extern unsigned char D_8008DC2F;
+extern unsigned char D_8008DC2F;  /* frames before a charcoal power can be used */
+extern int D_8008DBC0;            /* frames left of the charcoal power */
+extern Actor *collidedDog;
+extern signed char D_8008DC2A;    /* where the next position goes in elizaLastLocations */
+extern unsigned char D_8008DC2E;  /* she has run into something, so she goes back */
+extern unsigned short D_8008DC34; /* how many positions are in elizaLastLocations */
+extern Sprite *D_8008DC44;        /* the icon of the charcoal powers */
+extern Vector elizaLastLocations[80];
 extern unsigned char D_8008DC31;  /* a button was pressed too early, and counts later */
 extern short D_8008DC32;          /* frames before the buttons work */
 extern Actor *dogElizaPtr;
+extern Actor *neilDogPtr;         /* the dog that turns Neil or Kip back */
 extern unsigned char D_8008DC28;  /* Neil and Kip are to leave */
 extern unsigned char D_8008DC2B;  /* the level is ending, so everyone hides */
 
 void dogFaceFirstMarker(Actor *actor, unsigned char *path);
 int DogMoveOnPath(Actor *actor, unsigned char *path, unsigned char *step, short *turn);
+void bongoBlockVolume(void);
+void elizaBlockVolume(void);
+int DogReverseDirection(Actor *actor, unsigned char *path, unsigned char *step, short *turn);
+int dogCaughtEliza(Actor *actor, Actor *eliza);
+Marker *dogFindOffPath(Actor *actor, unsigned char *path, unsigned char *farPath, unsigned char *step, short *turn);
