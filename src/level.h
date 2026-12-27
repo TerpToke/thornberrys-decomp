@@ -24,7 +24,8 @@ typedef struct Actor {
     int object;            /* 0x2C */
     char unk30[4];
     void (*response)(unsigned char message, struct Actor *actor); /* 0x34 */
-    char unk38[0xA];
+    char unk38[8];
+    unsigned short unk40;  /* the only camera that shows it, if flags has 0x100000 */
     unsigned short unk42;
     short frame;           /* 0x44 */
     short move;            /* 0x46 */
@@ -86,13 +87,23 @@ typedef struct Matrix {
     Vector t;              /* 0x14 */
 } Matrix;
 
+typedef struct RoomColor {
+    unsigned char r;
+    unsigned char g;
+    unsigned char b;
+    unsigned char unk03;
+} RoomColor;
+
 typedef struct LevelState {
     char unk00;
     signed char level;     /* 0x01 */
     char unk02;
     unsigned char unk03;
     unsigned short unk04;
-    char unk06[0x12];
+    char unk06[2];
+    RoomColor color;       /* 0x08 */
+    struct Room *room;     /* 0x0C */
+    char unk10[8];
     int unk18;             /* demos wait while one of the low two bits is set */
     unsigned char unk1C;
     signed char nextLevel; /* 0x1D, set by roomSwitch */
