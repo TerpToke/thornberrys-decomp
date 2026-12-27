@@ -92,7 +92,9 @@ typedef struct LevelState {
     char unk02;
     unsigned char unk03;
     short unk04;
-    char unk06[0x1A];
+    char unk06[0x12];
+    int unk18;             /* demos wait while one of the low two bits is set */
+    char unk1C[4];
     unsigned char unk20;   /* whistles left in "Cover Your Tracks" */
     unsigned char unk21;   /* zebraInit sends the zebra away when it is set */
     unsigned char unk22;

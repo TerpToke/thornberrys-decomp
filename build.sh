@@ -11,7 +11,11 @@
 # but do after pebbles.c. monkeyAI does after Mdonnie.c. The developers' own order is not
 # known, so this is only one that works. Add new levels after wthings.
 levels="wthings stalac mtails capybara gull vine geyser bamboo nile menu raven sphx night cover savannah"
-files=$(ls src/*.c; for level in $levels; do ls src/$level/*.c; done)
+files="src/Buffer.c src/Math.c src/Random.c $(for level in $levels; do ls src/$level/*.c; done)"
+# The rest of the main program. A new file goes last.
+for name in thorndemo demo menuGlob memCard password; do
+    files="$files src/$name.c"
+done
 
 mkdir -p build
 rm -f build/*.o
