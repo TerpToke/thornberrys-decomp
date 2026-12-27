@@ -21,7 +21,7 @@ extern void xaTest(int file, int channel, int seconds);
 extern int xaIsPlaying(void);
 extern void func_80027C7C(int a, int b);
 extern Actor *findCharacter(Actor *after, char *name);
-extern int func_800321E0(char *a, char *b); /* the strings are the same */
+extern char *strstr(char *text, char *part);
 extern int lineVolumeIntersect(Vector *from, Vector *to, Bounds *bounds, Vector *out);
 
 extern int D_8008D8F4;            /* the volumes have not been resized yet */
@@ -290,15 +290,15 @@ void vineElizaAI(Actor *actor)
     volume = findVolume(0, 4, 0);
     while (volume) {
         if (pointInVolume(&volume->bounds, &actor->pos)) {
-            if (func_800321E0(volume->name, "tree")) {
+            if (strstr(volume->name, "tree")) {
                 tree = volume;
-            } else if (func_800321E0(volume->name, "branch")) {
+            } else if (strstr(volume->name, "branch")) {
                 branch = volume;
-            } else if (func_800321E0(volume->name, "vine")) {
+            } else if (strstr(volume->name, "vine")) {
                 vine = volume;
-            } else if (func_800321E0(volume->name, "offscreen")) {
+            } else if (strstr(volume->name, "offscreen")) {
                 actor->seq = 6;
-            } else if (func_800321E0(volume->name, "endzone")) {
+            } else if (strstr(volume->name, "endzone")) {
                 if (!D_8008DC84) {
                     func_80027C7C(16, 2);
                 }
@@ -355,14 +355,14 @@ void vineElizaAI(Actor *actor)
             case 3:
                 volume = volumeAhead(actor, 150, 0);
                 if (volume) {
-                    if (func_800321E0(volume->name, "vine")) {
+                    if (strstr(volume->name, "vine")) {
                         actor->nextSeq = 71;
                         actor->nowSeq = 51;
                         actor->nextHeading = 0;
                         actor->nextVolume = volume;
                         actor->busy = 1;
                         actor->seq = 3;
-                    } else if (func_800321E0(volume->name, "tree")) {
+                    } else if (strstr(volume->name, "tree")) {
                         actor->heading = 1024;
                         actor->nextSeq = 71;
                         actor->nowSeq = 57;
@@ -386,14 +386,14 @@ void vineElizaAI(Actor *actor)
             case 4:
                 volume = volumeAhead(actor, -150, 0);
                 if (volume) {
-                    if (func_800321E0(volume->name, "vine")) {
+                    if (strstr(volume->name, "vine")) {
                         actor->nextSeq = 72;
                         actor->nowSeq = 51;
                         actor->nextHeading = 0;
                         actor->nextVolume = volume;
                         actor->busy = 1;
                         actor->seq = 3;
-                    } else if (func_800321E0(volume->name, "tree")) {
+                    } else if (strstr(volume->name, "tree")) {
                         actor->heading = 3072;
                         actor->nextSeq = 72;
                         actor->nowSeq = 57;
@@ -616,11 +616,11 @@ void vineElizaAI(Actor *actor)
         actor->nextSeq = actor->nowSeq;
         actor->heading = actor->nextHeading;
         if (volume = actor->nextVolume) {
-            if (func_800321E0(volume->name, "tree")) {
+            if (strstr(volume->name, "tree")) {
                 actor->pos.x = volume->bounds.center.x;
-            } else if (func_800321E0(volume->name, "branch")) {
+            } else if (strstr(volume->name, "branch")) {
                 actor->pos.y = volume->bounds.center.y;
-            } else if (func_800321E0(volume->name, "vine")) {
+            } else if (strstr(volume->name, "vine")) {
                 actor->pos.x = volume->bounds.center.x;
             }
         }

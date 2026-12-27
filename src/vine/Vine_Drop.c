@@ -10,7 +10,7 @@
 #include "level.h"
 
 extern Actor *findCharacter(Actor *after, char *name);
-extern int func_800321E0(char *a, char *b); /* the strings are the same */
+extern char *strstr(char *text, char *part);
 extern void fly(Actor *actor);
 
 void vineDropInit(Actor *actor)
@@ -84,11 +84,11 @@ void vineDropAI(Actor *actor)
         goToSeq(actor, 0, -1, 0);
         volume = findVolume(0, 4, 0);
         while (volume) {
-            if (func_800321E0(volume->name, "branch") && pointInVolume(&volume->bounds, &point)) {
+            if (strstr(volume->name, "branch") && pointInVolume(&volume->bounds, &point)) {
                 actor->timer = RTA_random(100, 300);
                 actor->seq = 4;
             }
-            if (func_800321E0(volume->name, "offscreen") && pointInVolume(&volume->bounds, &point)) {
+            if (strstr(volume->name, "offscreen") && pointInVolume(&volume->bounds, &point)) {
                 actor->timer = RTA_random(100, 300);
                 actor->seq = 1;
             }
