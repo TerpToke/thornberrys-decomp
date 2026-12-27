@@ -21,8 +21,13 @@
             unsigned short audio;     /* 0xCC */ \
             unsigned short unkCE; \
             unsigned char reverse;    /* 0xD0, it is walking its path backwards */ \
+            unsigned char savedSeq;   /* 0xD1, what to go back to after waiting */ \
+            unsigned char savedMove;  /* 0xD2 */ \
+            unsigned char unkD3; \
             short last;               /* 0xD4, the marker it came from */ \
             short next;               /* 0xD6, the marker it is going to */ \
+            short reverseTimer;       /* 0xD8, frames before it can turn round again */ \
+            short waitTimer;          /* 0xDA */ \
         } dog;                        /* also Neil, Kip, the zebra and the running Bongo */ \
         struct { \
             struct Marker *marker;    /* 0xA4, the last marker she was near */ \
@@ -111,6 +116,6 @@ void dogFaceFirstMarker(Actor *actor, unsigned char *path);
 int DogMoveOnPath(Actor *actor, unsigned char *path, unsigned char *step, short *turn);
 void bongoBlockVolume(void);
 void elizaBlockVolume(void);
-int DogReverseDirection(Actor *actor, unsigned char *path, unsigned char *step, short *turn);
+void DogReverseDirection(Actor *actor, unsigned char *path, unsigned char *step, short *turn);
 int dogCaughtEliza(Actor *actor, Actor *eliza);
 Marker *dogFindOffPath(Actor *actor, unsigned char *path, unsigned char *farPath, unsigned char *step, short *turn);
