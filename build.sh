@@ -17,7 +17,7 @@ for name in thorndemo demo menuGlob memCard password menu room Level pauseState 
     aiOverlay power_activator thornAI power_effect STAbat bfly charactor \
     menuHelpBox menuTextBox Text fontData loadscreen fontTask \
     n_XA audio psx_audio \
-    sprite2d part_fx n_part particle n_Tim n_Color layers Color; do
+    sprite2d part_fx n_part particle n_Tim n_Color n_Video layers Color; do
     files="$files src/$name.c"
 done
 
