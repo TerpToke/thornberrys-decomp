@@ -1,5 +1,6 @@
-/* The password screen. There is one actor for each of the three pictures and one for the row below
-   them, each with its own number in unk66. seq is the picture it shows. */
+/* The password screen. There is one actor for each of the four places in the password, with the
+   place's number in unk66. seq is the picture it shows, 0 to 16. setRoomsFromPassword never accepts
+   picture 16. */
 
 #include "level.h"
 
@@ -16,7 +17,7 @@ extern int D_8008DB68;              /* frames left of the wrong password sign */
 extern int D_8008DB6C;              /* frames until the game starts */
 extern short D_8008DB70;            /* voice that says the password is wrong */
 extern int D_8008DB74;              /* the buttons held last frame */
-extern int D_8008DB78;              /* the selected picture, or 3 */
+extern int D_8008DB78;              /* the selected place, from 0 */
 extern unsigned char D_8008DB7C[4]; /* the password */
 
 void passwordInit(Actor *actor)
