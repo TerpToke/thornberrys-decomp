@@ -19,7 +19,7 @@ Every C function in the finished game matches.
 |---|---|
 | C functions matched | 1,140 (337,824 bytes) |
 | Handwritten assembly and startup code | 4,840 bytes, made from your disc |
-| Rebuilt files identical to the disc | the main program and all 15 level files |
+| Rebuilt files identical to the disc | the main program and all 15 level and menu files |
 
 Matching doesn't mean everything is understood. Names like `func_80015758`, `D_8008DA5C` and
 `unk62` mark things that don't have a real name yet.
@@ -80,12 +80,25 @@ next, and a few functions only match in this order.
 | | |
 |---|---|
 | `src/` | The main program |
-| `src/<level>/` | The code of one level or menu, with its own `symbols.txt` |
+| `src/<level>/` | The code of one level, or of the menus, with its own `symbols.txt` |
 | `symbols.txt` | Names and their addresses in the game |
 | `tools/compare.py` | Compares each compiled function with your disc |
 | `tools/rebuild.py` | Puts the whole program back together and checks it |
 | `tools/extract_asm.py` | Makes the assembly from your disc |
 | `tools/mips.py` | A small disassembler, used by `extract_asm.py` |
+
+The level folders use the game's own short names:
+
+| | | | |
+|---|---|---|---|
+| `bamboo` | Bamboo Baffle | `night` | The Nightwalkers |
+| `capybara` | Grin and Capybara It | `nile` | After the Nile Crocodile |
+| `cover` | Cover Your Tracks | `raven` | Raven Lunatics |
+| `geyser` | Geyser golf | `savannah` | Savannah Snarl |
+| `gull` | Don't Be Gull-able | `sphx` | Sphinx Jinx |
+| `menu` | Title menu, country maps and Comvee | `stalac` | In a Stalactite Spot |
+| `mtails` | Monkey Tales | `vine` | Another Vine Mess |
+| | | `wthings` | Wild Things |
 
 ## Where the names come from
 

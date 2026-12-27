@@ -1,4 +1,4 @@
-/* Types and functions shared by the level overlays. */
+/* Types and functions shared by the levels and much of the main program. */
 
 /* The last part of an Actor is different for each kind of actor. A file can define its own. */
 #ifndef ACTOR_DATA

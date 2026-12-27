@@ -1,3 +1,5 @@
+/* A buffer for unpacked data. It starts over from the beginning when it is full. */
+
 extern void func_80010640(void *dest, void *source, int size);
 extern void func_8001BF68(void *source, void *dest, int *size);
 

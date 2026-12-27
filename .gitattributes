@@ -1,0 +1,2 @@
+# The same line endings everywhere, so build.sh runs in any shell
+* text=auto eol=lf

@@ -1,3 +1,5 @@
+/* Random numbers. */
+
 extern int rand(void);
 
 int gRandomLoopCount;

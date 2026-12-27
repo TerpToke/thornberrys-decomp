@@ -1,3 +1,5 @@
+/* Directions from angles, and division of 20.12 fixed-point numbers. */
+
 extern int func_80015758(int a, int b);
 extern int func_800157AC(int a, int b);
 extern int func_8003BBD0(int angle);

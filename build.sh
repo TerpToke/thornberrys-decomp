@@ -10,10 +10,10 @@
 # bananaAI, bushesAI, wravenAI and wthudAI do not match when their file is compiled alone,
 # but do after pebbles.c. monkeyAI does after Mdonnie.c. The developers' own order is not
 # known, so this is only one that works. RTA_memAlloc2 only matches when MemHeap.c goes first,
-# and nAct3dCalcAnimVertex when n_Act3d.c is near the start. Add new levels after wthings.
+# and nAct3dCalcAnimVertex when n_Act3d.c is near the start.
 levels="wthings stalac mtails capybara gull vine geyser bamboo nile menu raven sphx night cover savannah"
 files="src/MemHeap.c src/n_Act3d.c src/Buffer.c src/Math.c src/Random.c $(for level in $levels; do ls src/$level/*.c; done)"
-# The rest of the main program. A new file goes last.
+# The rest of the main program.
 for name in thorndemo demo menuGlob memCard password menu room Level pauseState globfile \
     aiOverlay power_activator thornAI power_effect STAbat bfly charactor \
     menuHelpBox menuTextBox Text fontData loadscreen fontTask \
