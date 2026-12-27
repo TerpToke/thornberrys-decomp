@@ -13,7 +13,7 @@
 levels="wthings stalac mtails capybara gull vine geyser bamboo nile menu raven sphx night cover savannah"
 files="src/Buffer.c src/Math.c src/Random.c $(for level in $levels; do ls src/$level/*.c; done)"
 # The rest of the main program. A new file goes last.
-for name in thorndemo demo menuGlob memCard password; do
+for name in thorndemo demo menuGlob memCard password menu; do
     files="$files src/$name.c"
 done
 
