@@ -1,0 +1,17 @@
+# MTAILS overlay, name = retail address. Names from the main program are here too.
+RTA_max3dPlaySequence = 0x8001AB70
+goToSeq = 0x8001E5B8
+PSX_sfxPlayR = 0x8002D834
+strcpy = 0x80032060 # name guessed from what it does
+pointInVolume = 0x80053BE4
+findVolume = 0x800540D4
+
+D_8008DA88 = 0x8008DA88
+D_800C8AF8 = 0x800C8AF8
+
+bananaInit = 0x801F7514
+bananaResponse = 0x801F75E4
+bananaAI = 0x801F7650
+bananaExit = 0x801F76D4
+
+orderHelper = unused # see src/level.h

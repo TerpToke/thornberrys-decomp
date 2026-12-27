@@ -6,8 +6,9 @@ The object is linked in memory at the addresses in SYMBOLS, then every
 function's bytes are compared with the ones in the player's own SLUS_011.28,
 or in OVERLAY (a level's .BIK file) for addresses inside it.
 
-String constants have no name to look up, so their address is taken from the
-original instructions, and the text there must equal the compiled text.
+String constants and jump tables have no name to look up, so their address is
+taken from the original instructions, and the bytes there must be the same.
+A name set to "unused" in SYMBOLS is a function the original does not have.
 Exit status is 0 only if every function matches exactly.
 """
 import hashlib
@@ -19,6 +20,7 @@ EXE_SHA1 = "bc6e0a1fad0aa576241e64ed2d9006118782021d"
 LOAD, HEADER, GP = 0x80010000, 0x800, 0x80095870
 OVERLAY_LOAD = 0x801F6000
 OVERLAY_SHA1 = {
+    "MTAILS.BIK": "d3c384f8f2b5a5544e5b8f5f864cbfe51123ef47",
     "STALAC.BIK": "19755b86bb4724535b36e26906e6cc4ec9e5c2ec",
 }
 
@@ -46,12 +48,15 @@ def main():
             return b""
         return exe[address - LOAD + HEADER:][:size]
 
-    addresses = {}
+    addresses, unused = {}, set()
     for line in open(sys.argv[3]):
         line = line.split("#")[0]
         if "=" in line:
             name, value = line.split("=")
-            addresses[name.strip()] = int(value, 0)
+            if value.strip() == "unused":
+                unused.add(name.strip())
+            else:
+                addresses[name.strip()] = int(value, 0)
 
     if obj[:6] != b"\x7fELF\x01\x01":
         sys.exit("Not a little-endian 32-bit ELF object.")
@@ -67,10 +72,42 @@ def main():
         name, value, size, info, _, shndx = struct.unpack_from("<IIIBBH", data[symtab], off)
         symbols.append((strings[name:strings.index(b"\0", name)].decode(), value, size, info & 15, shndx))
 
+    def linked(section, at, length):
+        """A constant's bytes, with the addresses in a switch's jump table filled in."""
+        out = bytearray(data[section][at:at + length])
+        for s, d in zip(sections, data):
+            if s[1] not in (4, 9) or s[7] != section:
+                continue
+            step = 12 if s[1] == 4 else 8
+            for off in range(0, len(d), step):
+                where, info = struct.unpack_from("<II", d, off)
+                if not at <= where < at + length:
+                    continue
+                target, offset, _, kind, home = symbols[info >> 8]
+                add = struct.unpack_from("<i", d, off + 8)[0] \
+                    if step == 12 else struct.unpack_from("<i", out, where - at)[0]
+                if info & 255 != 2:  # R_MIPS_32
+                    sys.exit(f"relocation type {info & 255} in data is not supported yet")
+                if target in addresses:
+                    address = addresses[target] + add
+                else:
+                    # A label, or the section: find the function around it.
+                    spot = offset + add
+                    around = [y for y in symbols if y[3] == 2 and y[4] == home
+                              and y[1] <= spot < y[1] + y[2] and y[0] in addresses]
+                    if not around:
+                        sys.exit("a jump table points outside the known functions")
+                    address = addresses[around[0][0]] + spot - around[0][1]
+                struct.pack_into("<I", out, where - at, address & 0xFFFFFFFF)
+        return bytes(out)
+
     failed = False
     found = 0
     for name, value, size, kind, shndx in symbols:
         if kind != 2 or shndx == 0:
+            continue
+        if name in unused:
+            print(f"{name}: not in the original, left out of the comparison")
             continue
         found += 1
         if name not in addresses:
@@ -115,7 +152,7 @@ def main():
                     if there is None:
                         sys.exit(f"{name}: a low half of {target} comes before its high half")
                     _, at, length, _, section = symbols[info >> 8]
-                    text = data[section][at:at + length]
+                    text = linked(section, at, length)
                     if not text or original(there, length) != text:
                         bad_constants.add(target)
                     address = local.setdefault(target, there)

@@ -1,69 +1,39 @@
-/* Darwin's climb in "In a Stalactite Spot", the whole STALAC level overlay.
- * Not written yet: staDarwinAI. */
+/* Darwin's climb in "In a Stalactite Spot", the whole STALAC level overlay. */
 
-typedef struct Vector {
-    int x;
-    int y;
-    int z;
-} Vector;
-
-typedef struct Actor {
-    char unk00[0x1C];
-    Vector pos;            /* 0x1C */
-    char unk28[4];
-    int object;            /* 0x2C */
-    char unk30[0x2C];
-    short heading;         /* 0x5C */
-    unsigned short seq;    /* 0x5E */
-    char unk60[0x28];
-    int flags;             /* 0x88 */
-} Actor;
-
-typedef struct Volume {
-    char unk00[8];
-    char bounds[0x44];     /* 0x08 */
-    unsigned int time;     /* 0x4C */
-} Volume;
-
-typedef struct Object {
-    char unk00[0x10];
-    void *unk10;
-} Object;
-
-typedef struct Matrix {
-    short m[3][3];
-    Vector t;              /* 0x14 */
-} Matrix;
-
-typedef struct LevelState {
-    char unk00[4];
-    short unk04;
-} LevelState;
+#include "level.h"
 
 extern void RTA_assignDefaultTrans(int a, int b);
 extern void RTA_setAnalogOverideLeft(int a);
 extern void RTA_setAnalogOverideRight(int a);
-extern void goToSeq(Actor *actor, int seq, int a, int b);
 extern void RTA_memClear(void *dest, int size);
 extern void SetPosition2(Object *object, Vector *position, int heading);
 extern void getObjCombinedMatrix(char *part, Object *object, void *a, Matrix *in, Matrix *out);
-extern Volume *findVolume(Volume *after, int type, char *name);
-extern int pointInVolume(void *bounds, Vector *point);
+extern int RTA_getVirtualButtons(int pad);
+extern int PSX_sfxIsPlaying(int voice);
+extern int xaIsPlaying(void);
+extern void xaStopNow(void);
+extern void xaStop(void);
+extern void xaTest(int file, int channel, int seconds);
+extern void climb(Actor *actor);
+extern void func_800178E4(int a, int b, int c);
 extern void func_8002B000(int a, int b);
 extern void func_80027C7C(int a, int b);
 
 extern short D_8008D8A4;
-extern LevelState *D_8008DA88;
 extern Actor *D_8008DB60;
 extern int D_8008DD34;     /* checkpoint reached */
 extern int D_8008DD38;     /* frames since victory */
 extern int D_8008DD3C;
 extern Volume *D_8008DD40; /* right hand's hold */
 extern Volume *D_8008DD44; /* left hand's hold */
+extern unsigned char D_8008DD48;
+extern short D_8008DD4C;    /* voice of the last fall sound */
+extern short D_8008DD4E;    /* voice of the last idle sound */
 extern short D_8008DD50;
 extern Actor *D_8008DD54;
 extern int D_8008DD58;     /* right hand's time left */
 extern int D_8008DD5C;     /* left hand's time left */
+extern unsigned char D_8008DD60;
 
 /* Sequence tables. The first sequence in the per-sequence ones is 27. */
 extern int D_801F71B0[39];
@@ -77,10 +47,20 @@ extern int D_801F74E0[16];
 extern int D_801F7520[16];
 extern int D_801F7560[39];
 extern Vector D_801F7670;
-extern Object *D_800C8AF8[]; /* indexed by Actor.object */
 
 Volume *isLeftHandHolding(Actor *actor);
 Volume *isRightHandHolding(Actor *actor);
+Volume *grabLeftHandHold(Actor *actor);
+Volume *grabRightHandHold(Actor *actor);
+int seq2fallSeqLeftRight(Actor *actor);
+int seq2fallSeqLeft(Actor *actor);
+int seq2fallSeqRight(Actor *actor);
+int seq2hand(Actor *actor);
+int dynamic2static(Actor *actor);
+int checkVictory(Actor *actor);
+int checkCheckpoint(Actor *actor);
+int button2Sequence(Actor *actor, unsigned int buttons);
+
 
 void staDarwinInit(Actor *actor)
 {
@@ -110,6 +90,168 @@ void staDarwinResponse(int message)
     if (message == 9) {
         D_8008DD3C = 1;
     }
+}
+
+void staDarwinAI(Actor *actor)
+{
+    int seq;
+    int buttons;
+
+    RTA_max3dPlaySequence(D_800C8AF8[actor->object], &actor->move, &actor->frame, &actor->unk4C);
+
+    if (D_8008DD50 == 2) {
+        if (!D_8008DD48 && xaIsPlaying()) {
+            xaStopNow();
+            D_8008DD48 = 1;
+        }
+        if (!xaIsPlaying()) {
+            xaTest(4, 19, 17);
+        }
+        if (goToSeq(actor, 29, 68, 1)) {
+            D_8008DD50 = 0;
+        }
+        if (RTA_getVirtualButtons(1) == 0x800 || D_8008D8A4) {
+            xaStop();
+            goToSeq(actor, 29, -1, 0);
+            D_8008DD50 = 0;
+        }
+        return;
+    }
+
+    if (D_8008DD3C && goToSeq(actor, -1, -1, 0)) {
+        func_800178E4(0, 8, 5);
+        if (!PSX_sfxIsPlaying(D_8008DD4C)) {
+            switch (RTA_random(0, 9)) {
+            case 0:
+                D_8008DD4C = PSX_sfxPlayR(1, 8, 60, 0, 75, 75);
+                break;
+            case 1:
+                D_8008DD4C = PSX_sfxPlayR(1, 9, 60, 0, 75, 75);
+                break;
+            case 2:
+                D_8008DD4C = PSX_sfxPlayR(1, 10, 60, 0, 75, 75);
+                break;
+            case 3:
+                D_8008DD4C = PSX_sfxPlayR(1, 6, 60, 0, 75, 75);
+                break;
+            case 4:
+                D_8008DD4C = PSX_sfxPlayR(1, 7, 60, 0, 75, 75);
+                break;
+            }
+        }
+        seq = seq2fallSeqLeftRight(actor);
+        goToSeq(actor, seq, -1, 0);
+        actor->seq = seq;
+        D_801F7670 = actor->pos;
+        D_8008DD3C = 0;
+    } else if (goToSeq(actor, -1, -1, 0)) {
+        seq = 0;
+        switch (seq2hand(actor)) {
+        case 0:
+            func_800178E4(0, 5, 1);
+            D_8008DD44 = grabLeftHandHold(actor);
+            D_8008DD40 = 0;
+            seq = dynamic2static(actor);
+            break;
+        case 1:
+            func_800178E4(0, 5, 1);
+            D_8008DD40 = grabRightHandHold(actor);
+            D_8008DD44 = 0;
+            seq = dynamic2static(actor);
+            break;
+        case 2:
+            D_8008DD44 = grabLeftHandHold(actor);
+            D_8008DD40 = grabRightHandHold(actor);
+            seq = dynamic2static(actor);
+            break;
+        default:
+            if (D_8008DD44) {
+                D_8008DD44 = isLeftHandHolding(actor);
+            }
+            if (D_8008DD40) {
+                D_8008DD40 = isRightHandHolding(actor);
+            }
+            if (D_8008DD60 == 1) {
+                func_800178E4(0, 8, 1);
+                switch (RTA_random(0, 2)) {
+                case 0:
+                    PSX_sfxPlayR(1, 4, 60, 0, 80, 80);
+                    break;
+                case 1:
+                    PSX_sfxPlayR(1, 5, 60, 0, 80, 80);
+                    break;
+                }
+                D_8008DD60 = 0;
+            }
+            if (!PSX_sfxIsPlaying(D_8008DD4E)) {
+                switch (RTA_random(0, 1200)) {
+                case 0:
+                    D_8008DD4E = PSX_sfxPlayR(1, 0, 60, 0, 75, 75);
+                    break;
+                case 500:
+                    D_8008DD4E = PSX_sfxPlayR(1, 1, 60, 0, 75, 75);
+                    break;
+                case 1000:
+                    D_8008DD4E = PSX_sfxPlayR(1, 2, 60, 0, 75, 75);
+                    break;
+                }
+            }
+            break;
+        }
+
+        if (!D_8008DD44 && D_8008DD40 && seq2fallSeqLeft(actor)) {
+            seq = seq2fallSeqLeft(actor);
+            if (RTA_random(0, 3) == 0 && !PSX_sfxIsPlaying(D_8008DD4C) && !PSX_sfxIsPlaying(D_8008DD4E)) {
+                PSX_sfxPlayR(1, 3, 60, 0, 50, 50);
+            }
+        }
+        if (!D_8008DD40 && D_8008DD44 && seq2fallSeqRight(actor)) {
+            seq = seq2fallSeqRight(actor);
+            if (RTA_random(0, 3) == 0 && !PSX_sfxIsPlaying(D_8008DD4C) && !PSX_sfxIsPlaying(D_8008DD4E)) {
+                PSX_sfxPlayR(1, 3, 60, 0, 50, 50);
+            }
+        }
+        if (!D_8008DD40 && !D_8008DD44 && seq2fallSeqLeftRight(actor)) {
+            seq = seq2fallSeqLeftRight(actor);
+            D_8008DD60 = 1;
+            func_800178E4(0, 8, 15);
+            switch (RTA_random(0, 10)) {
+            case 0:
+            case 2:
+                PSX_sfxPlayR(0, 8, 60, 0, 75, 75);
+                break;
+            case 1:
+            case 3:
+                PSX_sfxPlayR(0, 9, 60, 0, 75, 75);
+                break;
+            case 4:
+                if (!PSX_sfxIsPlaying(D_8008DD4C) && !PSX_sfxIsPlaying(D_8008DD4E)) {
+                    PSX_sfxPlayR(1, 6, 60, 0, 75, 75);
+                }
+                break;
+            case 5:
+                if (!PSX_sfxIsPlaying(D_8008DD4C) && !PSX_sfxIsPlaying(D_8008DD4E)) {
+                    PSX_sfxPlayR(1, 7, 60, 0, 75, 75);
+                }
+                break;
+            }
+        }
+
+        if (!checkVictory(actor) && !checkCheckpoint(actor)) {
+            buttons = RTA_getVirtualButtons(1);
+        } else {
+            buttons = 0;
+        }
+        if (D_8008DD50 == 0 && seq == 0 && seq != 49 && seq != 47) {
+            seq = button2Sequence(actor, buttons);
+        }
+        if (seq) {
+            goToSeq(actor, seq, -1, 0);
+            actor->seq = seq;
+            D_801F7670 = actor->pos;
+        }
+    }
+    climb(actor);
 }
 
 int seq2fallSeqLeftRight(Actor *actor)
