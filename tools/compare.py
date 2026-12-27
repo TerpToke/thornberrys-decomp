@@ -170,6 +170,11 @@ def main():
                     elif rtype == 5:
                         high = struct.unpack_from("<I", want, where - value)[0] & 0xFFFF
                         there = (high << 16) + signed(struct.unpack_from("<I", want, pair())[0])
+                        # This can be a part of the constant, such as one field of a struct.
+                        if step == 12:
+                            there -= struct.unpack_from("<i", d, off + 8)[0]
+                        else:
+                            there -= ((word & 0xFFFF) << 16) + signed(struct.unpack_from("<I", code, pair())[0])
                     else:
                         there = local.get(target)
                     if there is None:
