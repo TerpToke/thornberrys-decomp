@@ -20,7 +20,7 @@ for name in thorndemo demo menuGlob memCard password menu room Level pauseState 
     sprite2d part_fx n_part particle n_Tim n_Color n_Video layers n_VRam PSX_weather Color \
     lighting n_Math JacUnpack n_Camera volumes polyfloor n_Act3d \
     MemHeap memlist n_Mem n_Async Shock Main n_Input Input n_File \
-    Mdec BGLoad; do
+    Mdec BGLoad n_Fmv; do
     files="$files src/$name.c"
 done
 

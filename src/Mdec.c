@@ -5,7 +5,7 @@
 
 extern int printf(char *format, ...);
 extern void DecDCTReset(int mode);
-extern int DecDCTvlcSize(unsigned long *bs);
+extern int DecDCTBufSize(unsigned long *bs);
 extern int DecDCTvlc(unsigned long *bs, unsigned long *buf);
 extern void DecDCTin(unsigned long *buf, int mode);
 extern void DecDCTout(unsigned long *buf, int size);
@@ -26,8 +26,8 @@ void MDEC_Decompress(unsigned long *data, int w, int h, unsigned short x, unsign
     D_800D3D00.w = SLICE_WIDTH;
     D_800D3D00.h = h;
     DecDCTReset(0);
-    if (DecDCTvlcSize(data) > maxSize) {
-        maxSize = DecDCTvlcSize(data);
+    if (DecDCTBufSize(data) > maxSize) {
+        maxSize = DecDCTBufSize(data);
         printf("New Max RL Buf Size (long words) for MDEC: %d\n", maxSize);
     }
     DecDCTvlc(data, D_800D5D08);
