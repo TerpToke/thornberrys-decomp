@@ -8,8 +8,8 @@
 # All files go through one run of the compiler, and their order matters: it carries some
 # state from one file to the next, which can change the order of instructions. staDarwinAI,
 # bananaAI, bushesAI, wravenAI and wthudAI do not match when their file is compiled alone,
-# but do after pebbles.c. The developers' own order is not known, so this is only one that
-# works. Add new levels after wthings.
+# but do after pebbles.c. monkeyAI does after Mdonnie.c. The developers' own order is not
+# known, so this is only one that works. Add new levels after wthings.
 levels="wthings stalac mtails capybara gull vine"
 files=$(ls src/*.c; for level in $levels; do ls src/$level/*.c; done)
 

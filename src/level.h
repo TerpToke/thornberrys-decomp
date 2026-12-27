@@ -33,8 +33,9 @@ typedef struct Actor {
     char unk60[2];
     short unk62;
     char unk64[2];
-    short unk66;
-    char unk68[0x20];
+    unsigned short unk66;
+    char unk68[0x14];
+    Vector velocity;       /* 0x7C */
     int flags;             /* 0x88 */
     char unk8C[3];
     unsigned char unk8F;
