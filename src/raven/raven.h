@@ -35,7 +35,7 @@
             unsigned char row;        /* 0xA6, 0 is between the bank and the first log */ \
             char unkA7; \
             unsigned char used;       /* 0xA8 */ \
-            int distance;             /* 0xAC, how far to swim, but nothing uses it */ \
+            int distance;             /* 0xAC, how far to swim, only used for target */ \
             unsigned char direction;  /* 0xB0, 0 none, 1 and 2 sideways, 3 and 4 along z, 5 on a log */ \
             int target;               /* 0xB4, where to swim to, but nothing reads it */ \
             unsigned char speed;      /* 0xB8 */ \
@@ -63,3 +63,5 @@ extern Marker *D_8008DEDC;        /* rightMarker */
 extern Marker *D_8008DEE0;        /* leftMarker */
 extern Actor *D_8008DEE4;         /* elizaRav */
 extern unsigned char D_8008DEE8;  /* logSystemInited: the logs' places have been cleared for this room */
+
+extern Actor *findLogInRow(void);
