@@ -30,7 +30,14 @@
             signed char markers;      /* 0xAC, how many markers she has passed */ \
             unsigned char seen;       /* 0xAD, a dog is after her */ \
             unsigned char safe;       /* 0xAE */ \
+            int caughtTime;           /* 0xB0 */ \
         } eliza; \
+        struct { \
+            unsigned char room;       /* 0xA4 */ \
+            unsigned char active;     /* 0xA5 */ \
+            char unkA6[2]; \
+            unsigned char visible;    /* 0xA8 */ \
+        } coal; \
     } u;
 
 #include "level.h"
@@ -44,7 +51,27 @@ extern int xaIsPlaying(void);
 extern void xaStop(void);
 extern void xaTest(int file, int channel, int seconds);
 
+extern int RTA_getVirtualButtons(int pad);
+extern void func_800178E4(int a, int b, int c);   /* shakes the controller */
+extern int PSX_sfxIsPlaying(int voice);
+extern unsigned int getTime(void);
+extern void xaStopNow(void);
+extern void func_8002B000(int a, int b);
+extern void roomSwitch(signed char room, unsigned char a);
+extern int RTA_getYawToTarget2(Vector *from, Vector *to);
+extern void getDirFromAngle(Vector *out, short yaw);
+extern char *strcpy(char *to, char *from);
+
 extern Actor *neilPtr;
+extern Actor *bongoPtr;
+extern short savDogSpeak;         /* voice of the dogs' last bark */
+extern short D_8008D8A4;
+extern int D_8008DAB0;
+extern unsigned char activeCoalCount[4];  /* pieces of charcoal in each room */
+extern unsigned short D_8008DC2C; /* frames since she was caught */
+extern unsigned char D_8008DC2F;
+extern unsigned char D_8008DC31;  /* a button was pressed too early, and counts later */
+extern short D_8008DC32;          /* frames before the buttons work */
 extern Actor *dogElizaPtr;
 extern unsigned char D_8008DC28;  /* Neil and Kip are to leave */
 extern unsigned char D_8008DC2B;  /* the level is ending, so everyone hides */
