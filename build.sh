@@ -17,7 +17,7 @@ mkdir -p build
 rm -f build/*.o
 bad=0
 
-"$TOOLS/mwccwrap.exe" -dll "$TOOLS/cc_mips.dll" -lang c -Cpp_exceptions off -RTTI off \
+"$TOOLS/mwccwrap.exe" -dll "$TOOLS/cc_mips.dll" -lang=c -Cpp_exceptions off -RTTI off \
     ${OPT:--O4} -sdata 4 -nostdinc -I src -nofail -o build $files || bad=1
 
 # check SOURCE SYMBOLS [OVERLAY]
