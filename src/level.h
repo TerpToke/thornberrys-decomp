@@ -32,14 +32,16 @@ typedef struct Actor {
     unsigned short unk48;
     char unk4A[2];
     int unk4C;
-    char unk50[0xC];
+    int unk50;
+    char unk54[8];
     short heading;         /* 0x5C */
     unsigned short seq;    /* 0x5E */
     char unk60[2];
     unsigned short unk62;
     char unk64[2];
     unsigned short unk66;
-    char unk68[0x14];
+    unsigned short unk68;
+    char unk6A[0x12];
     Vector velocity;       /* 0x7C */
     int flags;             /* 0x88 */
     unsigned short poly;   /* 0x8C, the polygon it stands on */
