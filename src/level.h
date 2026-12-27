@@ -64,16 +64,26 @@ typedef struct Bounds {
     int yMax;
     int zMin;
     int zMax;
-    int unk24;
+    unsigned char kind;    /* 0x24 */
+    char unk25[3];
 } Bounds;
 
+/* A box in a room that does something to the actors in it. size leads to the next thing in the
+   room, and the list ends where the first byte is zero. */
 typedef struct Volume {
-    char unk00[8];
+    union {
+        int size;
+        unsigned char used;
+    } u;
+    unsigned short type;   /* 0x04, 14 for a volume */
+    char unk06[2];
     Bounds bounds;         /* 0x08 */
-    int unk30;
-    char name[0x18];       /* 0x34 */
-    unsigned int time;     /* 0x4C */
+    int unk30;             /* 1 is always set, 8 blocks sight and light, 0x10 is switched off */
+    char name[0x14];       /* 0x34 */
+    int (*call)(Actor *actor, struct Volume *volume); /* 0x48, for an actor inside it */
+    unsigned int time;     /* 0x4C, these three are different for each kind */
     int unk50;
+    int unk54;
 } Volume;
 
 typedef struct Marker {
