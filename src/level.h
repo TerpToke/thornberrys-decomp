@@ -128,7 +128,7 @@ typedef struct LevelState {
 extern int RTA_random(int min, int max);
 extern void RTA_max3dPlaySequence(Object *object, short *move, short *frame, int *c);
 extern int goToSeq(Actor *actor, int seq, int a, int b);
-extern int PSX_sfxPlayR(int bank, int sound, int note, int fine, int left, int right);
+extern int PSX_sfxPlayR(int bank, int sound, int note, int fine, short left, short right);
 extern int pointInVolume(Bounds *bounds, Vector *point);
 extern Volume *findVolume(Volume *after, int type, char *name);
 extern LevelState *D_8008DA88;
