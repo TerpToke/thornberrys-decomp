@@ -47,7 +47,7 @@ extern int DrawSync(int mode);
 extern void transferCurrentLayers(int camera);
 extern void charsOnOff(void);
 extern void RTA_cameraSetPosition(Vector *from, Vector *to);
-extern int polyfloorQuery(Vector *point);
+extern int polyfloorQuery(Vector *point, int *poly);
 extern int func_80015758(int a, int b);   /* multiplies two 20.12 numbers */
 extern int func_8003BCA0(int angle);      /* cosine */
 extern int rayCastVolumes(Vector *from, Vector *to, int a, int b);
@@ -161,11 +161,12 @@ void camOverlayAsyncCallback(Overlay *overlay)
     overlay->unk14->unk16 = 0;
 }
 
-/* Whether a point is on the floor. A room without floor polygons is all floor. */
-int OnFloorQuery(Vector *point)
+/* Whether a point is on the floor, trying the polygon in poly first and setting it to the one
+   found. A room without floor polygons is all floor. */
+int OnFloorQuery(Vector *point, int *poly)
 {
     if (D_8008DB20) {
-        return polyfloorQuery(point);
+        return polyfloorQuery(point, poly);
     }
     return 1;
 }

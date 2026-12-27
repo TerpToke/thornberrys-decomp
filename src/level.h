@@ -22,9 +22,10 @@ typedef struct Actor {
     Vector pos;            /* 0x1C */
     char unk28[4];
     int object;            /* 0x2C */
-    char unk30[4];
+    void (*ai)(struct Actor *actor);
     void (*response)(unsigned char message, struct Actor *actor); /* 0x34 */
-    char unk38[8];
+    void (*render)(struct Actor *actor);
+    void (*exit)(struct Actor *actor);
     unsigned short unk40;  /* the only camera that shows it, if flags has 0x100000 */
     unsigned short unk42;
     short frame;           /* 0x44 */
@@ -33,7 +34,8 @@ typedef struct Actor {
     char unk4A[2];
     int unk4C;
     int unk50;
-    char unk54[8];
+    int unk54;             /* goes up by 41 each step */
+    unsigned char light[4]; /* 0x58, red, green and blue */
     short heading;         /* 0x5C */
     unsigned short seq;    /* 0x5E */
     char unk60[2];
@@ -41,7 +43,9 @@ typedef struct Actor {
     char unk64[2];
     unsigned short unk66;
     unsigned short unk68;
-    char unk6A[0x12];
+    short unk6A;
+    char unk6C[4];
+    Vector lastOffset;     /* 0x70, where the animation had moved it to in the last step */
     Vector velocity;       /* 0x7C */
     int flags;             /* 0x88 */
     unsigned short poly;   /* 0x8C, the polygon it stands on */
@@ -82,6 +86,8 @@ typedef struct Marker {
 typedef struct Object {
     char unk00[0x10];
     void *unk10;
+    char unk14[8];
+    struct FrameOffsets *offsets; /* 0x1C */
 } Object;
 
 typedef struct Matrix {
