@@ -15,7 +15,9 @@ typedef struct Vector {
 } Vector;
 
 typedef struct Actor {
-    char unk00[0x1C];
+    char unk00[8];
+    unsigned short unk08;
+    char unk0A[0x12];
     Vector pos;            /* 0x1C */
     char unk28[4];
     int object;            /* 0x2C */
