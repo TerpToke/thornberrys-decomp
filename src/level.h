@@ -93,9 +93,9 @@ typedef struct LevelState {
     short unk04;
     char unk06[0x1A];
     unsigned char unk20;   /* whistles left in "Cover Your Tracks" */
-    char unk21;
-    char unk22;
-    char unk23;
+    unsigned char unk21;   /* zebraInit sends the zebra away when it is set */
+    unsigned char unk22;
+    unsigned char unk23;   /* Neil and Kip have finished talking in "Savannah Snarl" */
     unsigned char unk24;   /* the opening scene has been seen */
     char unk25;
     char unk26;
