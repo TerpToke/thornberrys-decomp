@@ -853,3 +853,13 @@ PSX_weatherRainDrops = 0x80026A80
 PSX_weatherRainInit = 0x80026AB4
 PSX_weatherRainRender = 0x80026C80
 D_800CE704 = 0x800CE704
+
+vramClear = 0x80013C34
+isOnSingleTPage = 0x80013DC8
+calculate_tpage = 0x80013EB0
+initVramRect = 0x80013EF8
+move_block_to_list = 0x80013FA4
+vramInitMainGame = 0x800140E8
+split_vram_block = 0x800141B4
+list_available_vram = 0x80014AB0
+D_800C283C = 0x800C283C
