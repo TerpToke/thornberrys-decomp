@@ -15,7 +15,7 @@ files="src/Buffer.c src/Math.c src/Random.c $(for level in $levels; do ls src/$l
 # The rest of the main program. A new file goes last.
 for name in thorndemo demo menuGlob memCard password menu room Level pauseState globfile \
     aiOverlay power_activator thornAI power_effect STAbat bfly charactor \
-    menuHelpBox menuTextBox Text fontData loadscreen; do
+    menuHelpBox menuTextBox Text fontData loadscreen fontTask; do
     files="$files src/$name.c"
 done
 
