@@ -16,7 +16,8 @@ files="src/Buffer.c src/Math.c src/Random.c $(for level in $levels; do ls src/$l
 for name in thorndemo demo menuGlob memCard password menu room Level pauseState globfile \
     aiOverlay power_activator thornAI power_effect STAbat bfly charactor \
     menuHelpBox menuTextBox Text fontData loadscreen fontTask \
-    n_XA audio psx_audio; do
+    n_XA audio psx_audio \
+    sprite2d part_fx n_part particle n_Tim n_Color layers Color; do
     files="$files src/$name.c"
 done
 

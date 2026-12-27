@@ -1,5 +1,8 @@
 /* A texture: where its picture and its palette are in video memory. */
 
+#ifndef TIM_H
+#define TIM_H
+
 typedef struct Rect {
     short x;
     short y;
@@ -27,3 +30,5 @@ extern Tim *menuGlobGetTim(int index);
 extern int DrawSync(int mode);
 extern void RTA_levelRegisterDataType(char *name, int (*handler)()); /* sets the handler for a kind of chunk */
 extern void RTA_memSet(void *dest, int value, int size);
+
+#endif
