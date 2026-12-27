@@ -50,9 +50,6 @@ void RTA_colorFreePaletteVRAM(void)
     RTA_colorRemoveAllPalettes();
 }
 
-/* Not matching yet, so it is left out of the build. Two instructions differ:
-   in the first loop the original moves color on before target. */
-#if 0
 /* Moves the colors one step closer to their targets. */
 void colorTweenSlots(ColorTween *tween, unsigned int step)
 {
@@ -61,10 +58,15 @@ void colorTweenSlots(ColorTween *tween, unsigned int step)
     short *target = tween->target;
     short time = tween->time;
     short r, g, b;
+    int value;
+    unsigned short top;
 
     if (step >= time) {
-        for (i = 0; i < tween->count; i++, color++) {
-            *color = *target++ | (unsigned short)(*color & 0x8000);
+        for (i = 0; i < tween->count; i++, color++, target++) {
+            value = *color;
+            top = value & 0x8000;
+            value = *target;
+            *color = value | top;
         }
     } else {
         for (i = 0; i < tween->count; i++) {
@@ -83,4 +85,3 @@ void colorTweenSlots(ColorTween *tween, unsigned int step)
         }
     }
 }
-#endif

@@ -904,16 +904,13 @@ void fontTaskAlignCanvas(FontTask *task, SRect *rect, int flags)
     }
 }
 
-/* Not matching yet, so it is left out of the build. One instruction differs:
-   at 0x8002FC30 the original adds rect.x and xOffset the other way around. */
-#if 0
 /* Draws a word. One that is off the canvas is taken out of video memory. */
 void fontTaskWordTextureRender(FontTask *task, short index, int *ot)
 {
     SRect cut = { 0, 0, 0, 0 };
     Word *word = task->words[index];
     SRect *clip = &task->clip;
-    short x = task->xOffset + task->rect.x + word->x;
+    short x = task->rect.x + (short)task->xOffset + word->x;
     short y = task->rect.y + task->yOffset + word->y;
     short w = word->w;
     short h = word->h;
@@ -974,7 +971,6 @@ void fontTaskWordTextureRender(FontTask *task, short index, int *ot)
         D_80094BE4[0]++;
     }
 }
-#endif
 
 /* Draws the part of the canvas that is inside the clip. */
 void fontTaskRenderBkCanvas(FontTask *task, int *ot)

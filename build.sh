@@ -9,17 +9,18 @@
 # state from one file to the next, which can change the order of instructions. staDarwinAI,
 # bananaAI, bushesAI, wravenAI and wthudAI do not match when their file is compiled alone,
 # but do after pebbles.c. monkeyAI does after Mdonnie.c. The developers' own order is not
-# known, so this is only one that works. Add new levels after wthings.
+# known, so this is only one that works. RTA_memAlloc2 only matches when MemHeap.c goes first,
+# and nAct3dCalcAnimVertex when n_Act3d.c is near the start. Add new levels after wthings.
 levels="wthings stalac mtails capybara gull vine geyser bamboo nile menu raven sphx night cover savannah"
-files="src/Buffer.c src/Math.c src/Random.c $(for level in $levels; do ls src/$level/*.c; done)"
+files="src/MemHeap.c src/n_Act3d.c src/Buffer.c src/Math.c src/Random.c $(for level in $levels; do ls src/$level/*.c; done)"
 # The rest of the main program. A new file goes last.
 for name in thorndemo demo menuGlob memCard password menu room Level pauseState globfile \
     aiOverlay power_activator thornAI power_effect STAbat bfly charactor \
     menuHelpBox menuTextBox Text fontData loadscreen fontTask \
     n_XA audio psx_audio \
     sprite2d part_fx n_part particle n_Tim n_Color n_Video layers n_VRam PSX_weather Color \
-    lighting n_Math JacUnpack n_Camera volumes polyfloor n_Act3d \
-    MemHeap memlist n_Mem n_Async Shock Main n_Input Input n_File \
+    lighting n_Math JacUnpack n_Camera volumes polyfloor \
+    memlist n_Mem n_Async Shock Main n_Input Input n_File \
     Mdec BGLoad n_Fmv; do
     files="$files src/$name.c"
 done

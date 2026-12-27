@@ -15,7 +15,7 @@
 
 extern int printf(char *format, ...);
 extern void RTA_memSet(void *to, int value, int size);
-extern void ClearImage(Rect *rect, unsigned char r, unsigned char g, unsigned char b);
+extern void ClearImage(void *rect, unsigned char r, unsigned char g, unsigned char b);
 extern int DrawSync(int mode);
 void vramClear(unsigned short block);
 unsigned short isOnSingleTPage(unsigned short x, unsigned short y, unsigned short w, unsigned short h, unsigned short depth);
@@ -31,14 +31,13 @@ extern unsigned short D_800C283C[514]; /* the first block in each list */
 #define lists D_800C283C
 #define blocks D_800C2C40
 
-/* Not matching yet, so it is left out of the build. Two instructions differ: the
-   original reads rect.w and rect.h as signed numbers when it takes 2 from them. */
-#if 0
 /* Paints a block that has just become free: a white edge, and a color inside that depends on
    where it is. */
 void vramClear(unsigned short block)
 {
-    Rect rect;
+    struct {
+        short x, y, w, h;
+    } rect; /* Sony's own RECT, where the size is signed too */
     unsigned short size;
     unsigned short x, y;
 
@@ -59,7 +58,6 @@ void vramClear(unsigned short block)
         }
     }
 }
-#endif
 
 #define roundUp(n, to) \
     if ((n) % (to)) { \

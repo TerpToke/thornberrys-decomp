@@ -42,9 +42,6 @@ void *RTA_memClear(void *data, unsigned int size);
 
 void *RTA_memAlloc2(unsigned int size);
 
-/* Not matching yet: two instructions at the start, 0x80010300 and 0x80010304, are the other
-   way around. */
-#if 0
 void *RTA_memAlloc2(unsigned int size)
 {
     unsigned int heap;
@@ -78,7 +75,6 @@ void *RTA_memAlloc2(unsigned int size)
     gHeapOver += size;
     return 0;
 }
-#endif
 
 void *RTA_memCAlloc2(unsigned int size)
 {

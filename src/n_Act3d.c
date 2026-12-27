@@ -112,9 +112,15 @@ typedef struct Object {
 } Object;
 
 /* The console's fast memory, as it is used while a part is drawn. */
+/* Where a corner is on the screen. */
+typedef struct ScreenXY {
+    short x;
+    short y;
+} ScreenXY;
+
 typedef struct Scratch {
     SVector corners[3];
-    long xy[120];          /* 0x18 */
+    ScreenXY xy[120];          /* 0x18 */
     long z[120];           /* 0x1F8 */
     char unk3D8[0x10];
     unsigned short clut;   /* 0x3E8, of a white texture */
@@ -155,8 +161,8 @@ int max3dModelChunkHandler(Object *object);
 int max3dChunkHandler(Object *object);
 void RTA_act3dTexturePreLoad(Texture *texture);
 void max3dRenderObject(Object *object, Part *part, Matrix *view, Matrix *light, int depth);
-void nAct3dCalcAnimVertex(Corner *corners, unsigned int count, CornerMove *moves, int unused, long *xy, long *z);
-void nAct3dCalcVertex(Corner *corners, unsigned int count, long *xy, long *z);
+void nAct3dCalcAnimVertex(Corner *corners, unsigned int count, CornerMove *moves, int unused, ScreenXY *xy, long *z);
+void nAct3dCalcVertex(Corner *corners, unsigned int count, ScreenXY *xy, long *z);
 void max3dMatrixCombine(Matrix *a, Matrix *b, Matrix *out);
 void max3dSet3dSpriteMatrix(Matrix *matrix, Part *part);
 int max3dGetOpaqueLevel(Object *object);
@@ -416,7 +422,7 @@ void max3dRenderObject(Object *object, Part *part, Matrix *view, Matrix *light, 
 {
     int opaque;
     CornerMove *moves;
-    long *xy;
+    ScreenXY *xy;
     Matrix turned;
     Matrix lamps;
     Matrix oldLamps;
@@ -487,26 +493,13 @@ void max3dRenderObject(Object *object, Part *part, Matrix *view, Matrix *light, 
     }
 }
 
-/* Not matching yet, so these two are left out of the build. In both, the original swaps the
-   registers of p and of the corner's number for the first corner stored in the loop. The first
-   one also does the third MOVE_CORNER in a slightly different order. */
-#if 0
 /* Takes a shared corner from where another part left it, or leaves it for the others. */
 #define SHARE(n) \
     if (D_800C8C88[corners[n].shared] != -1) { \
-        xy[n] = D_800C8C88[corners[n].shared]; \
+        *(long *)&xy[n] = D_800C8C88[corners[n].shared]; \
         z[n] = D_800C9088[corners[n].shared]; \
     } else { \
-        D_800C8C88[corners[n].shared] = xy[n]; \
-        D_800C9088[corners[n].shared] = z[n]; \
-    }
-
-#define SHARE1(n) \
-    if (D_800C8C88[corners[n].shared] != -1) { \
-        *p = D_800C8C88[corners[n].shared]; \
-        z[n] = D_800C9088[corners[n].shared]; \
-    } else { \
-        D_800C8C88[corners[n].shared] = *p; \
+        D_800C8C88[corners[n].shared] = *(long *)&xy[n]; \
         D_800C9088[corners[n].shared] = z[n]; \
     }
 
@@ -526,7 +519,7 @@ void max3dRenderObject(Object *object, Part *part, Matrix *view, Matrix *light, 
 
 /* Where a part's corners are on the screen, three at a time. The console starts on the next three
    while the last ones are stored. */
-void nAct3dCalcAnimVertex(Corner *corners, unsigned int count, CornerMove *moves, int unused, long *xy, long *z)
+void nAct3dCalcAnimVertex(Corner *corners, unsigned int count, CornerMove *moves, int unused, ScreenXY *xy, long *z)
 {
     unsigned int i;
     unsigned int n;
@@ -540,12 +533,10 @@ void nAct3dCalcAnimVertex(Corner *corners, unsigned int count, CornerMove *moves
         MOVE_CORNER(1);
         MOVE_CORNER(2);
         if (i != 0) {
-            long *p;
-
-            gte_stsxy3c(p = &xy[n]);
+            gte_stsxy3c(&xy[n]);
             gte_stsz3c(&z[n]);
             if (corners[n].flags & 2) {
-                SHARE1(n);
+                SHARE(n);
             }
             n++;
             if (corners[n].flags & 2) {
@@ -560,26 +551,22 @@ void nAct3dCalcAnimVertex(Corner *corners, unsigned int count, CornerMove *moves
         gte_ldv3c(points);
         gte_rtpt();
     }
-    {
-        long *p;
-
-        gte_stsxy3c(p = &xy[n]);
-        gte_stsz3c(&z[n]);
-        if (corners[n].flags & 2) {
-            SHARE1(n);
-        }
-        n++;
-        if (corners[n].flags & 2) {
-            SHARE(n);
-        }
-        n++;
-        if (corners[n].flags & 2) {
-            SHARE(n);
-        }
+    gte_stsxy3c(&xy[n]);
+    gte_stsz3c(&z[n]);
+    if (corners[n].flags & 2) {
+        SHARE(n);
+    }
+    n++;
+    if (corners[n].flags & 2) {
+        SHARE(n);
+    }
+    n++;
+    if (corners[n].flags & 2) {
+        SHARE(n);
     }
 }
 
-void nAct3dCalcVertex(Corner *corners, unsigned int count, long *xy, long *z)
+void nAct3dCalcVertex(Corner *corners, unsigned int count, ScreenXY *xy, long *z)
 {
     unsigned int i;
     unsigned int n;
@@ -590,12 +577,10 @@ void nAct3dCalcVertex(Corner *corners, unsigned int count, long *xy, long *z)
     for (i = 0; i < count; i += 3) {
         LOAD_CORNERS();
         if (i != 0) {
-            long *p;
-
-            gte_stsxy3c(p = &xy[n]);
+            gte_stsxy3c(&xy[n]);
             gte_stsz3c(&z[n]);
             if (corners[n].flags & 2) {
-                SHARE1(n);
+                SHARE(n);
             }
             n++;
             if (corners[n].flags & 2) {
@@ -610,25 +595,20 @@ void nAct3dCalcVertex(Corner *corners, unsigned int count, long *xy, long *z)
         gte_ldv3c(points);
         gte_rtpt();
     }
-    {
-        long *p;
-
-        gte_stsxy3c(p = &xy[n]);
-        gte_stsz3c(&z[n]);
-        if ((corners[n].flags & 2) && n < count) {
-            SHARE1(n);
-        }
-        n++;
-        if ((corners[n].flags & 2) && n < count) {
-            SHARE(n);
-        }
-        n++;
-        if ((corners[n].flags & 2) && n < count) {
-            SHARE(n);
-        }
+    gte_stsxy3c(&xy[n]);
+    gte_stsz3c(&z[n]);
+    if ((corners[n].flags & 2) && n < count) {
+        SHARE(n);
+    }
+    n++;
+    if ((corners[n].flags & 2) && n < count) {
+        SHARE(n);
+    }
+    n++;
+    if ((corners[n].flags & 2) && n < count) {
+        SHARE(n);
     }
 }
-#endif
 
 /* The same as RTA_mathMatrixCombine. */
 void max3dMatrixCombine(Matrix *a, Matrix *b, Matrix *out)
