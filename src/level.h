@@ -36,7 +36,9 @@ typedef struct Actor {
     short unk66;
     char unk68[0x20];
     int flags;             /* 0x88 */
-    char unk8C[0x18];
+    char unk8C[3];
+    unsigned char unk8F;
+    char unk90[0x14];
     ACTOR_DATA             /* 0xA4 */
 } Actor;
 
