@@ -17,12 +17,13 @@ typedef struct Vector {
 typedef struct Actor {
     char unk00[8];
     unsigned short unk08;
-    char unk0A[0x12];
+    char unk0A[2];
+    char name[0x10];       /* 0x0C */
     Vector pos;            /* 0x1C */
     char unk28[4];
     int object;            /* 0x2C */
     char unk30[4];
-    void (*response)(int message, struct Actor *actor); /* 0x34 */
+    void (*response)(unsigned char message, struct Actor *actor); /* 0x34 */
     char unk38[0xA];
     unsigned short unk42;
     short frame;           /* 0x44 */
