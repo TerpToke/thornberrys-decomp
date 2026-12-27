@@ -3,7 +3,6 @@
 
 #include "savannah/savannah.h"
 
-extern unsigned char D_8008DC54;  /* Eliza is close to Bongo */
 extern Actor *D_8008DC58;         /* the Bongo in this room */
 extern unsigned char D_8008DC5C;  /* the seq to go back to */
 

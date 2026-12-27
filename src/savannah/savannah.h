@@ -26,7 +26,7 @@
         } dog;                        /* also Neil, Kip, the zebra and the running Bongo */ \
         struct { \
             struct Marker *marker;    /* 0xA4, the last marker she was near */ \
-            char unkA8[4]; \
+            struct Actor *coal;       /* 0xA8, the piece of charcoal she is picking up */ \
             signed char markers;      /* 0xAC, how many markers she has passed */ \
             unsigned char seen;       /* 0xAD, a dog is after her */ \
             unsigned char safe;       /* 0xAE */ \
@@ -75,6 +75,9 @@ extern int canSeeCone(Actor *actor, Vector *from, Vector *to, int a, int b, shor
 extern int PSX_sfxIsPlaying(int voice);
 extern unsigned int getTime(void);
 extern void xaStopNow(void);
+extern void setRoomCam(int camera);
+extern Marker *findChunk(Marker *after, int type);
+extern void func_80027C7C(int a, int b);
 extern void func_8002B000(int a, int b);
 extern void roomSwitch(signed char room, unsigned char a);
 extern int RTA_getYawToTarget2(Vector *from, Vector *to);
@@ -93,6 +96,7 @@ extern int D_8008DBC0;            /* frames left of the charcoal power */
 extern Actor *collidedDog;
 extern signed char D_8008DC2A;    /* where the next position goes in elizaLastLocations */
 extern unsigned char D_8008DC2E;  /* she has run into something, so she goes back */
+extern unsigned char D_8008DC54;  /* it was the running Bongo */
 extern unsigned short D_8008DC34; /* how many positions are in elizaLastLocations */
 extern Sprite *D_8008DC44;        /* the icon of the charcoal powers */
 extern Vector elizaLastLocations[80];

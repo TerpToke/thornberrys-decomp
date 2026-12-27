@@ -99,7 +99,7 @@ typedef struct LevelState {
     unsigned char unk23;   /* Neil and Kip have finished talking in "Savannah Snarl" */
     unsigned char unk24;   /* the opening scene has been seen */
     signed char unk25;     /* charcoal powers left in "Savannah Snarl" */
-    char unk26;
+    unsigned char unk26;   /* the furthest room reached in "Savannah Snarl" */
 } LevelState;
 
 extern int RTA_random(int min, int max);
