@@ -11,7 +11,7 @@ typedef struct AudioFiles {
     int vh2;
     int vb1;               /* 0x0C */
     int vh1;
-    void (*callback)(short midi, short mark, short data); /* 0x14, called at marks in the music */
+    void (*callback)(short midi, short mark); /* 0x14, called at marks in the music */
 } AudioFiles;
 
 /* The files that are loaded now, and the numbers they got. */
@@ -77,7 +77,7 @@ extern void PSX_midiFreeSepLastLoaded(void);
 extern void PSX_audioLevelInit(void);
 extern void PSX_audioMillisecondsPerFrame(int ms);
 extern void PSX_midiVoiceMax(short voices);
-extern void PSX_audioReverbSet(int type, int left, int right, int delay, int feedback);
+extern void PSX_audioReverbSet(int type, int left, int right, int feedback, int delay);
 extern int PSX_sfxPlay(short vab, int program, int tone, int note, int fine, int left, int right, int flags);
 extern int PSX_midiPlay(short sep, short vab, int seq, int a, int b, int c);
 extern int PSX_midiChannelMuteGet(short midi);
@@ -85,13 +85,13 @@ extern void PSX_midiChannelMuteSet(short midi, int mute);
 extern void PSX_midiVolumeChange(short midi, int left, int right, int time, int a);
 extern int PSX_midiTempoOriginal(short midi);
 extern void PSX_midiTempoChange(short midi, int tempo, int time, int a);
-extern void PSX_midiMarkCallbackSet(short midi, void (*callback)(short midi, short mark, short data));
+extern void PSX_midiMarkCallbackSet(short midi, void (*callback)(short midi, short mark));
 
 extern Globals g;
 extern Audio audio;
 extern Room D_8006176C[ROOM_COUNT];
 extern signed char loadScreenData;
-extern Actor *D_8008DF3C; /* the HUD in "Where the Wild Things Aren't" */
+extern Actor *D_8008DF3C; /* the HUD of the WTHINGS level */
 extern short gCallbackData;
 
 int PSX_midiPlayS(int seq, int b, int c);
@@ -525,8 +525,8 @@ void audioAssetMidiLoad(AudioAsset *asset, AudioFiles *files)
     audio.sepCount++;
 }
 
-/* The music has reached a mark: everyone in "Where the Wild Things Aren't" is told about the beat. */
-void DANA_CallBack(short midi, short mark, short data)
+/* The music has reached a mark: everyone in the WTHINGS level is told about the beat. */
+void DANA_CallBack(short midi, short mark)
 {
     Actor *actor;
 
