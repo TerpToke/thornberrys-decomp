@@ -33,7 +33,7 @@ typedef struct Actor {
     short heading;         /* 0x5C */
     unsigned short seq;    /* 0x5E */
     char unk60[2];
-    short unk62;
+    unsigned short unk62;
     char unk64[2];
     unsigned short unk66;
     char unk68[0x14];
@@ -88,6 +88,13 @@ typedef struct LevelState {
     char unk02;
     unsigned char unk03;
     short unk04;
+    char unk06[0x1B];
+    char unk21;
+    char unk22;
+    char unk23;
+    char unk24;
+    char unk25;
+    char unk26;
 } LevelState;
 
 extern int RTA_random(int min, int max);
