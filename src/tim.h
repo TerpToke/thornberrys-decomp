@@ -25,5 +25,5 @@ extern void RTA_timGetInfo(void *data, Tim *tim);
 extern void RTA_timLoadImage(Tim *tim);
 extern Tim *menuGlobGetTim(int index);
 extern int DrawSync(int mode);
-extern void func_80017A80(char *name, int (*handler)()); /* sets the handler for a kind of chunk */
+extern void RTA_levelRegisterDataType(char *name, int (*handler)()); /* sets the handler for a kind of chunk */
 extern void RTA_memSet(void *dest, int value, int size);

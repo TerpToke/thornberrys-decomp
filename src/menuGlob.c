@@ -52,8 +52,8 @@ int menuGlobChunkHandlerTim(void *data)
 
 void menuGlobModuleInit(void)
 {
-    func_80017A80("MENU_GTIM", menuGlobChunkHandlerTim);
-    func_80017A80("MENU_GDAT", menuGlobChunkHandlerDat);
+    RTA_levelRegisterDataType("MENU_GTIM", menuGlobChunkHandlerTim);
+    RTA_levelRegisterDataType("MENU_GDAT", menuGlobChunkHandlerDat);
     RTA_memSet(&D_800CF994, 0, sizeof(D_800CF994));
 }
 

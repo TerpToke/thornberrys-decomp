@@ -31,7 +31,7 @@ typedef struct McGui {
 } McGui;
 
 extern void RTA_memClear(void *dest, int size);
-extern char *strcpy(char *dest, char *source);
+extern int sprintf(char *dest, char *format, ...);
 extern int func_80056430(McGui *gui, int language);
 extern int McGuiSave(McGui *gui);
 extern int McGuiLoad(McGui *gui);
@@ -71,8 +71,8 @@ int loadsaveGame(int load)
 
     RTA_memClear(&D_800F76F8, sizeof(D_800F76F8));
     RTA_memClear(D_800D3D08, 8192);
-    strcpy(D_800F76F8.fileName, "BASLUS-01128WILDTHRN");
-    strcpy(title, "Wild Thornberrys Animal Adv");
+    sprintf(D_800F76F8.fileName, "BASLUS-01128WILDTHRN");
+    sprintf(title, "Wild Thornberrys Animal Adv");
     str2jis((unsigned char *)D_800F76F8.title, (unsigned char *)title);
     D_800F76F8.unk56 = 1;
     D_800F76F8.unk57 = 1;

@@ -294,9 +294,9 @@ void menuButtonInit(void)
 
 void menuChunkHandlerInit(void)
 {
-    func_80017A80("MENU_BORDER", menuChunkHandlerBorder);
-    func_80017A80("MENU_BUTTON", menuChunkHandlerButton);
-    func_80017A80("MENU_PAL", menuChunkHandlerPal);
+    RTA_levelRegisterDataType("MENU_BORDER", menuChunkHandlerBorder);
+    RTA_levelRegisterDataType("MENU_BUTTON", menuChunkHandlerButton);
+    RTA_levelRegisterDataType("MENU_PAL", menuChunkHandlerPal);
 }
 
 /* Pixels in each 16 bits of video memory. */
