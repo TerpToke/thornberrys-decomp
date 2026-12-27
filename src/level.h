@@ -62,6 +62,7 @@ typedef struct Volume {
     int unk30;
     char name[0x18];       /* 0x34 */
     unsigned int time;     /* 0x4C */
+    int unk50;
 } Volume;
 
 typedef struct Marker {
