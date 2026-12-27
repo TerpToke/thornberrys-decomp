@@ -128,7 +128,7 @@ void darwinAI(Actor *actor)
     }
     RTA_max3dPlaySequence(D_800C8AF8[actor->object], &actor->move, &actor->frame, &actor->unk4C);
     if (actor->holding == 1) {
-        D_8008DC60->flags &= !0x20; /* ~0x20 was probably meant: this clears every flag */
+        D_8008DC60->flags &= !0x20; /* clears every flag. A guess: ~0x20 was meant, and "&= 0" matches too */
     } else {
         D_8008DC60->flags |= 0x20;
     }
