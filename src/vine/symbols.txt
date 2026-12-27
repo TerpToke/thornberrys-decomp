@@ -43,3 +43,5 @@ vineMobInit = 0x801F7BA0
 vineMobResponse = 0x801F7CF8
 vineMobAI = 0x801F7D00
 vineMobExit = 0x801F8004
+func_800321E0 = 0x800321E0
+PSX_sfxPlayR = 0x8002D834

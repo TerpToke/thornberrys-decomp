@@ -44,7 +44,7 @@ typedef struct Volume {
     char unk00[8];
     char bounds[0x28];     /* 0x08 */
     int unk30;
-    char unk34[0x18];
+    char name[0x18];       /* 0x34 */
     unsigned int time;     /* 0x4C */
 } Volume;
 
