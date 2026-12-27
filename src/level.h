@@ -69,7 +69,9 @@ typedef struct Volume {
 } Volume;
 
 typedef struct Marker {
-    char unk00[0x14];
+    char unk00[8];
+    int id;                /* 0x08 */
+    char unk0C[8];
     Vector pos;            /* 0x14 */
 } Marker;
 
@@ -93,7 +95,7 @@ typedef struct LevelState {
     char unk21;
     char unk22;
     char unk23;
-    char unk24;
+    unsigned char unk24;   /* the opening scene has been seen */
     char unk25;
     char unk26;
 } LevelState;

@@ -10,7 +10,7 @@
 # bananaAI, bushesAI, wravenAI and wthudAI do not match when their file is compiled alone,
 # but do after pebbles.c. monkeyAI does after Mdonnie.c. The developers' own order is not
 # known, so this is only one that works. Add new levels after wthings.
-levels="wthings stalac mtails capybara gull vine geyser bamboo nile menu raven sphx"
+levels="wthings stalac mtails capybara gull vine geyser bamboo nile menu raven sphx night"
 files=$(ls src/*.c; for level in $levels; do ls src/$level/*.c; done)
 
 mkdir -p build
