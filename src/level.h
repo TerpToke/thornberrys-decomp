@@ -28,15 +28,24 @@ typedef struct Actor {
     short unk66;
     char unk68[0x20];
     int flags;             /* 0x88 */
-    char unk8C[0x1C];
+    char unk8C[0x18];
+    unsigned short unkA4;
     int unkA8;
+    unsigned char unkAC;
 } Actor;
 
 typedef struct Volume {
     char unk00[8];
-    char bounds[0x44];     /* 0x08 */
+    char bounds[0x28];     /* 0x08 */
+    int unk30;
+    char unk34[0x18];
     unsigned int time;     /* 0x4C */
 } Volume;
+
+typedef struct Marker {
+    char unk00[0x14];
+    Vector pos;            /* 0x14 */
+} Marker;
 
 typedef struct Object {
     char unk00[0x10];
