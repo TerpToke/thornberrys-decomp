@@ -9,7 +9,7 @@ void golfArrowInit(Actor *actor)
 {
     goToSeq(actor, 1, -1, 0);
     actor->flags &= ~0x20000;
-    actor->power = 0;
+    actor->u.ball.power = 0;
 }
 
 void golfArrowResponse(void)
@@ -24,12 +24,12 @@ void golfArrowAI(Actor *actor)
     readJoystick(0);
     RTA_max3dPlaySequence(D_800C8AF8[actor->object], &actor->move, &actor->frame, &actor->unk4C);
     ball = findCharacter(0, "golfball");
-    if (ball && !ball->speed.x && !ball->speed.y && !ball->speed.z) {
+    if (ball && !ball->u.ball.speed.x && !ball->u.ball.speed.y && !ball->u.ball.speed.z) {
         actor->pos.x = ball->pos.x;
         actor->pos.y = ball->pos.y;
         actor->pos.z = ball->pos.z;
         actor->heading = ball->heading;
-        actor->frame = ball->power / 10;
+        actor->frame = ball->u.ball.power / 10;
         if (actor->frame > 32) {
             actor->frame = 32;
         }

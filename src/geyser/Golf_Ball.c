@@ -20,7 +20,7 @@ void golfBallInit(Actor *actor)
     goToSeq(actor, 0, -1, 0);
     actor->flags |= 0x1000;
     actor->flags &= ~0x20000;
-    actor->inHole = 0;
+    actor->u.ball.inHole = 0;
 }
 
 void golfBallResponse(void)
@@ -45,12 +45,12 @@ void golfBallAI(Actor *actor)
     for (volume = findVolume(0, 4, 0); volume; volume = findVolume(volume, 4, 0)) {
         if (pointInVolume(&volume->bounds, &actor->pos)) {
             if (strstr(volume->name, "hole")) {
-                length = func_800156B0(&actor->speed);
+                length = func_800156B0(&actor->u.ball.speed);
                 if (length < 6000) {
-                    actor->inHole = 1;
-                    actor->speed.x = 0;
-                    actor->speed.y = 0;
-                    actor->speed.z = 0;
+                    actor->u.ball.inHole = 1;
+                    actor->u.ball.speed.x = 0;
+                    actor->u.ball.speed.y = 0;
+                    actor->u.ball.speed.z = 0;
                     actor->flags |= 0x20;
                 }
             } else if (strstr(volume->name, "sand")) {
@@ -61,51 +61,51 @@ void golfBallAI(Actor *actor)
                 friction = 70;
             } else if (strstr(volume->name, "steam")) {
                 if (strstr(volume->name, "west")) {
-                    actor->speed.x -= 600;
+                    actor->u.ball.speed.x -= 600;
                 } else if (strstr(volume->name, "east")) {
-                    actor->speed.x += 600;
+                    actor->u.ball.speed.x += 600;
                 } else if (strstr(volume->name, "north")) {
-                    actor->speed.z -= 600;
+                    actor->u.ball.speed.z -= 600;
                 } else if (strstr(volume->name, "south")) {
-                    actor->speed.z += 600;
+                    actor->u.ball.speed.z += 600;
                 }
             }
         }
     }
 
-    if (actor->speed.x || actor->speed.y || actor->speed.z) {
+    if (actor->u.ball.speed.x || actor->u.ball.speed.y || actor->u.ball.speed.z) {
         rabbit = findCharacter(0, "golfrabbit");
         if (findDistance(&actor->pos, &rabbit->pos) < 200) {
             rabbit->response(1, rabbit);
         }
         findPolySlope(&slope, &actor->pos, actor->poly);
-        actor->speed.x += slope.x / 20;
-        actor->speed.y += slope.y / 20;
-        actor->speed.z += slope.z / 20;
-        actor->speed.x -= actor->speed.x / friction;
-        actor->speed.y -= actor->speed.y / friction;
-        actor->speed.z -= actor->speed.z / friction;
-        if (abs(actor->speed.x) < 500 && abs(actor->speed.y) < 500 && abs(actor->speed.z) < 500) {
-            actor->speed.x = 0;
-            actor->speed.y = 0;
-            actor->speed.z = 0;
+        actor->u.ball.speed.x += slope.x / 20;
+        actor->u.ball.speed.y += slope.y / 20;
+        actor->u.ball.speed.z += slope.z / 20;
+        actor->u.ball.speed.x -= actor->u.ball.speed.x / friction;
+        actor->u.ball.speed.y -= actor->u.ball.speed.y / friction;
+        actor->u.ball.speed.z -= actor->u.ball.speed.z / friction;
+        if (abs(actor->u.ball.speed.x) < 500 && abs(actor->u.ball.speed.y) < 500 && abs(actor->u.ball.speed.z) < 500) {
+            actor->u.ball.speed.x = 0;
+            actor->u.ball.speed.y = 0;
+            actor->u.ball.speed.z = 0;
         }
-        next.x = actor->pos.x + actor->speed.x / 100;
-        next.z = actor->pos.z + actor->speed.z / 100;
+        next.x = actor->pos.x + actor->u.ball.speed.x / 100;
+        next.z = actor->pos.z + actor->u.ball.speed.z / 100;
         next.y = 0;
         edge = lineCrossesPathEdge(&actor->pos, &next, 0);
         if (edge != -1) {
             /* It hit the side: bounce off. */
-            length = func_800156B0(&actor->speed);
+            length = func_800156B0(&actor->u.ball.speed);
             getPathEdgeNormal(edge, &result);
             func_8003BE70(&result, &normal);
-            func_8003BE70(&actor->speed, &direction);
+            func_8003BE70(&actor->u.ball.speed, &direction);
             dot = -(func_80015758(normal.x, direction.x) + func_80015758(normal.z, direction.z));
             result.x = direction.x + func_80015758(dot, normal.x) * 2;
             result.z = direction.z + func_80015758(dot, normal.z) * 2;
-            func_8003BE70(&result, &actor->speed);
-            actor->speed.x = func_80015758(actor->speed.x, length);
-            actor->speed.z = func_80015758(actor->speed.z, length);
+            func_8003BE70(&result, &actor->u.ball.speed);
+            actor->u.ball.speed.x = func_80015758(actor->u.ball.speed.x, length);
+            actor->u.ball.speed.z = func_80015758(actor->u.ball.speed.z, length);
         } else {
             actor->pos.x = next.x;
             actor->pos.z = next.z;
