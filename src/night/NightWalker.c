@@ -9,7 +9,7 @@ extern short D_8008DCE0;          /* voice of the last line */
 extern unsigned char D_8008DCE4;  /* one howler has a part in the opening scene */
 extern unsigned char D_8008DCE5;  /* one Kinka has too */
 extern Marker *D_8008DCE8;        /* where they stand in it */
-extern unsigned char D_801FB354[][4]; /* the marker above, right of, below and left of each, 0 is none */
+extern unsigned char D_801FB354[][4]; /* the marker above, left of, below and right of each, 0 is none */
 extern unsigned char D_801FB4BC[];    /* the ways out of rooms 12, 11, 10 and 9 */
 extern unsigned char D_801FB4D4[];
 extern unsigned char D_801FB4E8[];
@@ -219,7 +219,7 @@ void KinkaInit4(Actor *actor)
     }
 }
 
-/* 6 is Eliza tagging it, 2 sends it back to the start. */
+/* 6 is Eliza tagging it, 2 sends it back to the start, but nothing here sends that. */
 void nightWalkerResponse(int message, Actor *actor)
 {
     if (message == 6 && !actor->u.walker.tagged) {

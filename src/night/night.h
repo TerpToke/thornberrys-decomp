@@ -23,7 +23,7 @@
             unsigned char step;       /* 0xBA, how far it is along path */ \
             unsigned char *path;      /* 0xBC, the way out, 255 is the end */ \
             unsigned char fleeing;    /* 0xC0, it has already turned away from Eliza */ \
-            short timer;              /* 0xC2, counts down, but nothing uses it */ \
+            short timer;              /* 0xC2, counts down, but nothing here sets it */ \
         } walker; \
         struct { \
             unsigned char unkA4; \
